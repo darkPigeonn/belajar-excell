@@ -1,0 +1,19 @@
+# File lingkungan & kredensial umum
+.env
+.env.*
+!.env.example
+
+# Kunci privat, sertifikat, dan kredensial cloud
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+credentials.json
+service-account*.json
+secrets/
+.secrets/
+
+# Folder kredensial / konfigurasi lokal spesifik
+config/credentials/

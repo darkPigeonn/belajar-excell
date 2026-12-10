@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --ei-color-body-bg: #F5F6FB;
+    --ei-color-primary: #03936c;
+    --ei-color-primary-hover: #027b5a;
+    --ei-color-black: #2A3141;
+    --ei-border: #e8e8e8;
+    --be-green: #16804a;
+    --be-xl-green: #217346;
+    --be-text: #173e32;
+    --be-muted: #77847d;
+    --be-border: #dce6df;
+  }
+
+  html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--ei-color-body-bg);
+    color: var(--ei-color-black);
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 0;
+  }
+}
+
+/* Custom formula & kbd styles matching belajarexcel.id */
+.be-formula-block {
+  background-color: #115b4a;
+  color: #def5e1;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.be-kbd {
+  background-color: #FFE591;
+  color: #222222;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.85em;
+  font-weight: 600;
+  border: 1px solid #e6c665;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.12);
+}
+
+.be-kbdu {
+  background-color: #057B6F;
+  color: #ffffff;
+  padding: 2px 8px;
+  border-radius: 5px;
+  font-size: 0.85em;
+  font-weight: 600;
+}
+
+.be-inline-code {
+  color: rgba(27, 127, 204, 0.92);
+  background-color: rgba(27, 127, 204, 0.08);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.88em;
+}
+
+/* Anti-slop Admin Console precision surface & typography */
+.admin-console {
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+}
+
+.admin-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-cell-grid {
+  background-image:
+    linear-gradient(to right, rgba(22, 128, 74, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22, 128, 74, 0.06) 1px, transparent 1px);
+  background-size: 36px 28px;
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f5f6f5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d0d7d3;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a5b4ac;
+}
