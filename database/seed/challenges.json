@@ -1,0 +1,82 @@
+[
+  {
+    "id": "xlookup-case-sensitive",
+    "code": "BEC-005",
+    "title": "XLOOKUP Case Sensitive",
+    "level": "Menengah",
+    "downloads": 429,
+    "submissions": 68,
+    "description": "Secara default XLOOKUP dan VLOOKUP tidak membedakan huruf besar dan kecil. Buat rumus pencarian yang bisa membedakan kode \"ab12\" dengan \"AB12\" secara akurat.",
+    "tags": [
+      "XLOOKUP",
+      "EXACT",
+      "INDEX"
+    ],
+    "sampleGoal": "Cocokkan kode produk case-sensitive tanpa kolom bantu (helper column).",
+    "topSolution": "=XLOOKUP(TRUE, EXACT(E2, A2:A20), B2:B20, \"Tidak ditemukan\")"
+  },
+  {
+    "id": "extract-nomor-hp-unik",
+    "code": "BEC-004",
+    "title": "Normalisasi & Ekstrak Nomor WhatsApp",
+    "level": "Pemula",
+    "downloads": 384,
+    "submissions": 54,
+    "description": "Bersihkan berbagai format nomor telepon (+62, 08, spasi, tanda hubung) menjadi format seragam 628xxxxxxxxx dalam satu formula bersih.",
+    "tags": [
+      "SUBSTITUTE",
+      "REPLACE",
+      "LET"
+    ],
+    "sampleGoal": "Ubah \"0812-3456-7890\" dan \"+62 812 3456 7890\" menjadi \"6281234567890\".",
+    "topSolution": "=LET(x,SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(A2,\"-\",\"\"),\" \",\"\"),\"+\",\"\"),IF(LEFT(x,1)=\"0\",\"62\"&MID(x,2,20),x))"
+  },
+  {
+    "id": "kalender-dinamis-satu-rumus",
+    "code": "BEC-003",
+    "title": "Kalender Bulanan Dinamis 1 Formula",
+    "level": "Lanjutan",
+    "downloads": 512,
+    "submissions": 41,
+    "description": "Bangun grid kalender 7 kolom (Senin–Minggu) yang otomatis berubah mengikuti input Bulan dan Tahun hanya dengan satu formula dynamic array.",
+    "tags": [
+      "SEQUENCE",
+      "WEEKDAY",
+      "DATE"
+    ],
+    "sampleGoal": "Generate matriks 6x7 tanggal tanpa VBA hanya dari sel Bulan & Tahun.",
+    "topSolution": "=LET(d,DATE(B1,A1,1), s,d-WEEKDAY(d,2)+1, SEQUENCE(6,7,s))"
+  },
+  {
+    "id": "ranking-tanpa-duplikat",
+    "code": "BEC-002",
+    "title": "Ranking Tie-Breaker Tanpa Duplikat",
+    "level": "Menengah",
+    "downloads": 295,
+    "submissions": 39,
+    "description": "Berikan peringkat unik 1 sampai N untuk daftar skor kompetisi yang memiliki nilai seri, dengan prioritas waktu submit lebih cepat.",
+    "tags": [
+      "RANK",
+      "COUNTIFS",
+      "SORTBY"
+    ],
+    "sampleGoal": "Skor sama harus diurutkan berdasarkan timestamp tercepat tanpa rank kembar.",
+    "topSolution": "=RANK(B2,$B$2:$B$20)+COUNTIFS($B$2:$B$20,B2,$C$2:$C$20,\"<\"&C2)"
+  },
+  {
+    "id": "rekap-jam-lembur-shift",
+    "code": "BEC-001",
+    "title": "Hitung Jam Lembur Lintas Tengah Malam",
+    "level": "Pemula",
+    "downloads": 348,
+    "submissions": 62,
+    "description": "Hitung durasi kerja shift malam (misal masuk 22:00 pulang 06:30) tanpa menghasilkan nilai negatif atau error #######.",
+    "tags": [
+      "MOD",
+      "TIME",
+      "MAX"
+    ],
+    "sampleGoal": "Formula ringkas yang bekerja untuk shift pagi maupun shift lintas hari.",
+    "topSolution": "=MOD(C2-B2, 1)*24"
+  }
+]

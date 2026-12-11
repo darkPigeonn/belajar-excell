@@ -1,49 +1,44 @@
 export function BelajarExcelLogo({ compact = false }: { compact?: boolean }) {
   return (
-    <div className="inline-flex items-center gap-2 select-none">
-      {/* Stylized green B icon matching BelajarExcel.id */}
-      <svg
-        width={compact ? 30 : 38}
-        height={compact ? 30 : 38}
-        viewBox="0 0 42 42"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className="shrink-0"
+    <div className="inline-flex items-center gap-2.5 select-none">
+      {/* Modern 4-Color Flat Spreadsheet Cell Mark */}
+      <div
+        className={`relative flex shrink-0 items-center justify-center rounded-lg bg-[#0F1F18] shadow-xs ${
+          compact ? 'h-8 w-8' : 'h-9 w-9'
+        }`}
       >
-        <rect x="3" y="4" width="13" height="34" rx="3" fill="#16A34A" />
-        <path
-          d="M14 4H25.5C31.299 4 35.5 7.5 35.5 12.6C35.5 16.2 33.4 18.8 30.1 19.8C34.2 20.8 36.8 24 36.8 28.4C36.8 34.2 32.1 38 25.8 38H14V4Z"
-          fill="#22C55E"
-        />
-        <rect x="17" y="10.5" width="9.5" height="6.5" rx="2.2" fill="#FFFFFF" />
-        <rect x="17" y="23.5" width="11" height="7.5" rx="2.5" fill="#FFFFFF" />
-        {/* Excel grid pixel squares on left stem */}
-        <rect x="5.5" y="9" width="4" height="4" rx="0.8" fill="#BBF7D0" />
-        <rect x="5.5" y="16" width="4" height="4" rx="0.8" fill="#86EFAC" />
-        <rect x="5.5" y="23" width="4" height="4" rx="0.8" fill="#BBF7D0" />
-        <rect x="5.5" y="30" width="4" height="4" rx="0.8" fill="#4ADE80" />
-      </svg>
+        <svg
+          width={compact ? 18 : 20}
+          height={compact ? 18 : 20}
+          viewBox="0 0 20 20"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <rect x="2" y="2" width="6.8" height="6.8" rx="1.5" fill="#22C55E" />
+          <rect x="11.2" y="2" width="6.8" height="6.8" rx="1.5" fill="#38BDF8" />
+          <rect x="2" y="11.2" width="6.8" height="6.8" rx="1.5" fill="#FBBF24" />
+          <rect x="11.2" y="11.2" width="6.8" height="6.8" rx="1.5" fill="#FFFFFF" />
+        </svg>
+      </div>
       <div className="flex flex-col leading-none">
         <span
-          className={`font-semibold tracking-tight text-[#475569] ${
-            compact ? 'text-[10px]' : 'text-[11.5px]'
+          className={`font-extrabold tracking-[-0.03em] text-[#0F172A] ${
+            compact ? 'text-[15.5px]' : 'text-[17px]'
           }`}
         >
-          Belajar
+          Perdalam<span className="text-[#16A34A]">Excel</span>
         </span>
-        <span
-          className={`font-extrabold tracking-tight text-[#2A3141] ${
-            compact ? 'text-[17px]' : 'text-[22px]'
-          }`}
-        >
-          excel.id
-        </span>
+        {!compact && (
+          <span className="be-mono mt-0.5 text-[9.5px] font-semibold uppercase tracking-[0.11em] text-[#16A34A]">
+            EXCEL WORKBENCH
+          </span>
+        )}
       </div>
     </div>
   );
 }
 
-export function ExcelSheetIcon({ size = 46 }: { size?: number }) {
+export function ExcelSheetIcon({ size = 42 }: { size?: number }) {
   return (
     <svg
       width={size}
@@ -53,18 +48,14 @@ export function ExcelSheetIcon({ size = 46 }: { size?: number }) {
       xmlns="http://www.w3.org/2000/svg"
       className="shrink-0"
     >
-      <rect x="13" y="6" width="30" height="36" rx="4" fill="#185C37" />
-      <rect x="13" y="6" width="15" height="12" rx="2" fill="#21A366" />
-      <rect x="28" y="6" width="15" height="12" rx="2" fill="#33C481" />
-      <rect x="13" y="18" width="15" height="12" fill="#107C41" />
-      <rect x="28" y="18" width="15" height="12" fill="#21A366" />
-      <rect x="13" y="30" width="15" height="12" rx="2" fill="#185C37" />
-      <rect x="28" y="30" width="15" height="12" rx="2" fill="#107C41" />
-      <rect x="4" y="13" width="22" height="22" rx="4" fill="#107C41" stroke="#FFFFFF" strokeWidth="1.5" />
+      <rect x="5" y="5" width="38" height="38" rx="9" fill="#ECFDF5" stroke="#A7F3D0" strokeWidth="1.5" />
+      <path d="M18 5V43M30 5V43M5 18H43M5 30H43" stroke="#D1FAE5" strokeWidth="1.2" />
+      <rect x="5" y="5" width="13" height="13" rx="5" fill="#16A34A" />
+      <rect x="30" y="30" width="13" height="13" rx="4" fill="#F59E0B" fillOpacity="0.25" />
       <path
-        d="M11 19L19 29M19 19L11 29"
-        stroke="#FFFFFF"
-        strokeWidth="2.6"
+        d="M21.5 21.5L28.5 28.5M28.5 21.5L21.5 28.5"
+        stroke="#0F172A"
+        strokeWidth="2.4"
         strokeLinecap="round"
       />
     </svg>

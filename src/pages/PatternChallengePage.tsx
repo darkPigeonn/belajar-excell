@@ -1,37 +1,46 @@
 import { useState } from 'react';
 import { CheckCircle2, KeyRound, Sparkles, RotateCcw } from 'lucide-react';
 import { SaasHeader } from '../components/SaasHeader';
-import { PATTERN_PUZZLES } from '../data/practice';
+import { useCms } from '../store/cmsStore';
 
 export function PatternChallengePage() {
+  const { state } = useCms();
+  const puzzles = state.patternPuzzles;
   const [puzzleIdx, setPuzzleIdx] = useState(0);
-  const puzzle = PATTERN_PUZZLES[puzzleIdx];
+  const safeIdx = puzzles.length > 0 ? puzzleIdx % puzzles.length : 0;
+  const puzzle = puzzles[safeIdx];
 
   const [selectedCells, setSelectedCells] = useState<Set<string>>(new Set());
   const [activeFormula, setActiveFormula] = useState<string>('');
   const [secretInput, setSecretInput] = useState<string>('');
   const [verifyStatus, setVerifyStatus] = useState<'idle' | 'valid' | 'invalid'>('idle');
 
+  if (!puzzle) {
+    return (
+      <div className="min-h-screen bg-[#f5fbf7] text-[#173e32]">
+        <SaasHeader badgeText="PC" brandTitle="Pattern Challenge" />
+        <div className="mx-auto max-w-4xl px-4 py-12 text-center text-sm text-slate-500">
+          Belum ada Pattern Challenge aktif.
+        </div>
+      </div>
+    );
+  }
+
   const coords = Array.from({ length: puzzle.gridSize }, (_, i) => i + 1);
+  const targetSet = new Set(puzzle.targetCells);
 
   const isTargetMatch = (() => {
     for (const r of coords) {
       for (const c of coords) {
         const key = `${r}-${c}`;
-        if (selectedCells.has(key) !== puzzle.targetFn(r, c)) return false;
+        if (selectedCells.has(key) !== targetSet.has(key)) return false;
       }
     }
     return true;
   })();
 
-  const applyPreset = (formula: string, fn: (r: number, c: number) => boolean) => {
-    const next = new Set<string>();
-    for (const r of coords) {
-      for (const c of coords) {
-        if (fn(r, c)) next.add(`${r}-${c}`);
-      }
-    }
-    setSelectedCells(next);
+  const applyPreset = (formula: string, cells: string[]) => {
+    setSelectedCells(new Set(cells));
     setActiveFormula(formula);
     setVerifyStatus('idle');
   };
@@ -83,13 +92,13 @@ export function PatternChallengePage() {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {PATTERN_PUZZLES.map((p, idx) => (
+            {puzzles.map((p, idx) => (
               <button
                 key={p.id}
                 type="button"
                 onClick={() => switchPuzzle(idx)}
                 className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
-                  idx === puzzleIdx
+                  idx === safeIdx
                     ? 'bg-[#25816c] text-white shadow-xs'
                     : 'border border-[#cce3d3] bg-white text-[#173e32] hover:bg-[#eaf6ef]'
                 }`}
@@ -113,7 +122,7 @@ export function PatternChallengePage() {
             <div className="mt-5 grid grid-cols-6 gap-1.5 rounded-xl bg-[#f3f8f5] p-3">
               {coords.map((r) =>
                 coords.map((c) => {
-                  const active = puzzle.targetFn(r, c);
+                  const active = targetSet.has(`${r}-${c}`);
                   return (
                     <div
                       key={`t-${r}-${c}`}
@@ -160,7 +169,7 @@ export function PatternChallengePage() {
                 <button
                   key={pr.label}
                   type="button"
-                  onClick={() => applyPreset(pr.formula, pr.fn)}
+                  onClick={() => applyPreset(pr.formula, pr.cells)}
                   className={`rounded-lg border px-3 py-1.5 font-mono text-xs font-semibold transition ${
                     activeFormula === pr.formula
                       ? 'border-[#25816c] bg-[#e4f3ea] text-[#173e32]'

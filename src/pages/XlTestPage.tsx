@@ -669,13 +669,13 @@ export function XlTestPage() {
             <div>
               <div className="font-extrabold text-white">Lainnya</div>
               <ul className="mt-3 space-y-2 text-emerald-200/80">
-                <li><Link to="/" className="hover:text-white">Panduan BelajarExcel.id</Link></li>
+                <li><Link to="/" className="hover:text-white">Panduan PerdalamExcel</Link></li>
                 <li><Link to="/member" className="hover:text-white">Portal Member</Link></li>
               </ul>
             </div>
           </div>
           <p className="mt-8 text-xs text-emerald-200/60">
-            © 2026 XL-Test by BelajarExcel.id. All rights reserved.
+            © 2026 XL-Test by PerdalamExcel. All rights reserved.
           </p>
         </div>
       </footer>

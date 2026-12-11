@@ -1,0 +1,23 @@
+[
+  {
+    "id": "LOG-003",
+    "action": "Seed MongoDB",
+    "module": "Sistem",
+    "detail": "Seluruh 17 koleksi PerdalamExcel diinisialisasi ke MongoDB.",
+    "timestamp": "11 Des 2026, 09:50"
+  },
+  {
+    "id": "LOG-002",
+    "action": "Balas Tiket",
+    "module": "Inbox",
+    "detail": "Membalas tiket TKT-102 (Fadhil Hakim) terkait alternatif XLOOKUP di Excel 2019.",
+    "timestamp": "09 Des 2026, 11:20"
+  },
+  {
+    "id": "LOG-001",
+    "action": "Publikasi",
+    "module": "XL-Test",
+    "detail": "Soal SBEC001 (Running Balance dengan SCAN LAMBDA) diterbitkan.",
+    "timestamp": "08 Des 2026, 15:10"
+  }
+]

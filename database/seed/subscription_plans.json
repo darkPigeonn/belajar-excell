@@ -1,0 +1,54 @@
+[
+  {
+    "id": "plan-pro-monthly",
+    "name": "Pro Bulanan",
+    "billingCycle": "monthly",
+    "billingLabel": "/ bulan",
+    "price": 49000,
+    "accentColor": "#2563EB",
+    "description": "Fleksibel untuk belajar intensif bulan ini. Buka semua kurikulum Pro & Dynamic Array.",
+    "features": [
+      "Akses penuh seluruh 24+ kurikulum & artikel Pro",
+      "Buka materi LAMBDA, PowerPivot, Pivot Table & Studi Kasus",
+      "Bebas batas latihan XL-Test & Mini-Task",
+      "Bisa berhenti langganan kapan saja"
+    ],
+    "active": true
+  },
+  {
+    "id": "plan-pro-yearly",
+    "name": "Pro Tahunan",
+    "billingCycle": "yearly",
+    "billingLabel": "/ tahun",
+    "price": 399000,
+    "originalPrice": 588000,
+    "badge": "Paling Hemat · -32%",
+    "accentColor": "#16A34A",
+    "description": "Pilihan terbaik untuk menguasai Excel untuk kerja, dashboard, dan analisis data sepanjang tahun.",
+    "features": [
+      "Semua keuntungan paket Pro Bulanan",
+      "Hemat Rp189.000 dibanding langganan bulanan",
+      "Prioritas review submisi BE-Challenge & Leaderboard",
+      "Akses seluruh update kurikulum Excel 365 terbaru"
+    ],
+    "active": true
+  },
+  {
+    "id": "plan-lifetime",
+    "name": "All-Access Lifetime",
+    "billingCycle": "lifetime",
+    "billingLabel": "bayar sekali",
+    "price": 799000,
+    "originalPrice": 1200000,
+    "badge": "Sekali Bayar · Selamanya",
+    "accentColor": "#D97706",
+    "description": "Bayar satu kali tanpa biaya berulang. Buka seluruh modul berbayar, studi kasus, dan rilis mendatang.",
+    "features": [
+      "Akses seumur hidup ke semua kurikulum & modul berbayar",
+      "Termasuk seluruh modul One-Time & Subscription",
+      "Akses penuh file studi kasus & update materi masa depan",
+      "Lencana eksklusif Lifetime Member di Portal Member"
+    ],
+    "active": true
+  }
+]

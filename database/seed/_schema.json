@@ -1,0 +1,881 @@
+[
+  {
+    "name": "categories",
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "id",
+          "slug",
+          "title",
+          "topicCount",
+          "accentColor",
+          "topics"
+        ],
+        "properties": {
+          "id": {
+            "bsonType": "string"
+          },
+          "slug": {
+            "bsonType": "string"
+          },
+          "title": {
+            "bsonType": "string"
+          },
+          "topicCount": {
+            "bsonType": "int"
+          },
+          "accentColor": {
+            "bsonType": "string"
+          },
+          "description": {
+            "bsonType": "string"
+          },
+          "topics": {
+            "bsonType": "array"
+          }
+        }
+      }
+    },
+    "indexes": [
+      {
+        "key": {
+          "slug": 1
+        },
+        "options": {
+          "unique": true
+        }
+      }
+    ]
+  },
+  {
+    "name": "articles",
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "slug",
+          "title",
+          "categorySlug",
+          "summary",
+          "syntax"
+        ],
+        "properties": {
+          "slug": {
+            "bsonType": "string"
+          },
+          "title": {
+            "bsonType": "string"
+          },
+          "categoryTitle": {
+            "bsonType": "string"
+          },
+          "categorySlug": {
+            "bsonType": "string"
+          },
+          "author": {
+            "bsonType": "string"
+          },
+          "summary": {
+            "bsonType": "string"
+          },
+          "syntax": {
+            "bsonType": "string"
+          }
+        }
+      }
+    },
+    "indexes": [
+      {
+        "key": {
+          "slug": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "categorySlug": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "xl_test_problems",
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "code",
+          "title",
+          "level",
+          "topic",
+          "targetCell",
+          "optimalFormulas"
+        ],
+        "properties": {
+          "code": {
+            "bsonType": "string"
+          },
+          "title": {
+            "bsonType": "string"
+          },
+          "level": {
+            "enum": [
+              "Easy",
+              "Medium",
+              "Hard",
+              "Championship"
+            ]
+          },
+          "topic": {
+            "bsonType": "string"
+          },
+          "targetCell": {
+            "bsonType": "string"
+          },
+          "optimalFormulas": {
+            "bsonType": "array"
+          }
+        }
+      }
+    },
+    "indexes": [
+      {
+        "key": {
+          "code": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "level": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "challenges",
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "id",
+          "code",
+          "title",
+          "level",
+          "topSolution"
+        ],
+        "properties": {
+          "id": {
+            "bsonType": "string"
+          },
+          "code": {
+            "bsonType": "string"
+          },
+          "title": {
+            "bsonType": "string"
+          },
+          "level": {
+            "enum": [
+              "Pemula",
+              "Menengah",
+              "Lanjutan"
+            ]
+          },
+          "topSolution": {
+            "bsonType": "string"
+          }
+        }
+      }
+    },
+    "indexes": [
+      {
+        "key": {
+          "id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "code": 1
+        },
+        "options": {
+          "unique": true
+        }
+      }
+    ]
+  },
+  {
+    "name": "challenge_submissions",
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "id",
+          "challengeId",
+          "challengeCode",
+          "solverName",
+          "formula",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "bsonType": "string"
+          },
+          "challengeId": {
+            "bsonType": "string"
+          },
+          "challengeCode": {
+            "bsonType": "string"
+          },
+          "solverName": {
+            "bsonType": "string"
+          },
+          "formula": {
+            "bsonType": "string"
+          },
+          "status": {
+            "enum": [
+              "Pending",
+              "Disetujui",
+              "Ditolak"
+            ]
+          }
+        }
+      }
+    },
+    "indexes": [
+      {
+        "key": {
+          "id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "status": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "leaderboard",
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "rank",
+          "name",
+          "points",
+          "challenges",
+          "badge"
+        ],
+        "properties": {
+          "rank": {
+            "bsonType": "int"
+          },
+          "name": {
+            "bsonType": "string"
+          },
+          "points": {
+            "bsonType": "int"
+          },
+          "challenges": {
+            "bsonType": "int"
+          },
+          "badge": {
+            "bsonType": "string"
+          }
+        }
+      }
+    },
+    "indexes": [
+      {
+        "key": {
+          "name": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "points": -1
+        }
+      }
+    ]
+  },
+  {
+    "name": "mini_tasks",
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "id",
+          "code",
+          "topic",
+          "title",
+          "options",
+          "correctIndex"
+        ],
+        "properties": {
+          "id": {
+            "bsonType": "string"
+          },
+          "code": {
+            "bsonType": "string"
+          },
+          "topic": {
+            "bsonType": "string"
+          },
+          "title": {
+            "bsonType": "string"
+          },
+          "options": {
+            "bsonType": "array"
+          },
+          "correctIndex": {
+            "bsonType": "int"
+          }
+        }
+      }
+    },
+    "indexes": [
+      {
+        "key": {
+          "id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "code": 1
+        },
+        "options": {
+          "unique": true
+        }
+      }
+    ]
+  },
+  {
+    "name": "pattern_puzzles",
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "id",
+          "code",
+          "title",
+          "difficulty",
+          "gridSize",
+          "targetCells",
+          "secretKey"
+        ],
+        "properties": {
+          "id": {
+            "bsonType": "string"
+          },
+          "code": {
+            "bsonType": "string"
+          },
+          "title": {
+            "bsonType": "string"
+          },
+          "difficulty": {
+            "enum": [
+              "Pemula",
+              "Menengah",
+              "Lanjutan"
+            ]
+          },
+          "gridSize": {
+            "bsonType": "int"
+          },
+          "targetCells": {
+            "bsonType": "array"
+          },
+          "secretKey": {
+            "bsonType": "string"
+          }
+        }
+      }
+    },
+    "indexes": [
+      {
+        "key": {
+          "id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "code": 1
+        },
+        "options": {
+          "unique": true
+        }
+      }
+    ]
+  },
+  {
+    "name": "screencasts",
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "id",
+          "tag",
+          "title",
+          "duration",
+          "formulaPreview"
+        ],
+        "properties": {
+          "id": {
+            "bsonType": "string"
+          },
+          "tag": {
+            "bsonType": "string"
+          },
+          "title": {
+            "bsonType": "string"
+          },
+          "duration": {
+            "bsonType": "string"
+          },
+          "formulaPreview": {
+            "bsonType": "string"
+          }
+        }
+      }
+    },
+    "indexes": [
+      {
+        "key": {
+          "id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      }
+    ]
+  },
+  {
+    "name": "faqs",
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "id",
+          "category",
+          "question",
+          "answer"
+        ],
+        "properties": {
+          "id": {
+            "bsonType": "string"
+          },
+          "category": {
+            "bsonType": "string"
+          },
+          "question": {
+            "bsonType": "string"
+          },
+          "answer": {
+            "bsonType": "string"
+          }
+        }
+      }
+    },
+    "indexes": [
+      {
+        "key": {
+          "id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "category": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "products",
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "id",
+          "category",
+          "title",
+          "price",
+          "isFree"
+        ],
+        "properties": {
+          "id": {
+            "bsonType": "string"
+          },
+          "category": {
+            "enum": [
+              "Jawaban XL-Test",
+              "Ebook",
+              "Akses PDF",
+              "Kursus"
+            ]
+          },
+          "title": {
+            "bsonType": "string"
+          },
+          "price": {
+            "bsonType": "string"
+          },
+          "isFree": {
+            "bsonType": "bool"
+          }
+        }
+      }
+    },
+    "indexes": [
+      {
+        "key": {
+          "id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "category": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "subscription_plans",
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "id",
+          "name",
+          "billingCycle",
+          "price",
+          "active"
+        ],
+        "properties": {
+          "id": {
+            "bsonType": "string"
+          },
+          "name": {
+            "bsonType": "string"
+          },
+          "billingCycle": {
+            "enum": [
+              "monthly",
+              "yearly",
+              "lifetime"
+            ]
+          },
+          "price": {
+            "bsonType": "int"
+          },
+          "active": {
+            "bsonType": "bool"
+          }
+        }
+      }
+    },
+    "indexes": [
+      {
+        "key": {
+          "id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      }
+    ]
+  },
+  {
+    "name": "orders",
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "id",
+          "buyerName",
+          "buyerEmail",
+          "type",
+          "itemId",
+          "amount",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "bsonType": "string"
+          },
+          "buyerName": {
+            "bsonType": "string"
+          },
+          "buyerEmail": {
+            "bsonType": "string"
+          },
+          "type": {
+            "enum": [
+              "one_time",
+              "subscription"
+            ]
+          },
+          "itemId": {
+            "bsonType": "string"
+          },
+          "amount": {
+            "bsonType": "int"
+          },
+          "status": {
+            "enum": [
+              "Lunas",
+              "Menunggu",
+              "Dibatalkan"
+            ]
+          }
+        }
+      }
+    },
+    "indexes": [
+      {
+        "key": {
+          "id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "status": 1
+        }
+      },
+      {
+        "key": {
+          "buyerEmail": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "tickets",
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "id",
+          "source",
+          "name",
+          "email",
+          "topic",
+          "message",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "bsonType": "string"
+          },
+          "source": {
+            "enum": [
+              "Bantuan",
+              "Contact"
+            ]
+          },
+          "name": {
+            "bsonType": "string"
+          },
+          "email": {
+            "bsonType": "string"
+          },
+          "topic": {
+            "bsonType": "string"
+          },
+          "message": {
+            "bsonType": "string"
+          },
+          "status": {
+            "enum": [
+              "Baru",
+              "Diproses",
+              "Selesai"
+            ]
+          }
+        }
+      }
+    },
+    "indexes": [
+      {
+        "key": {
+          "id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "status": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "members",
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "id",
+          "name",
+          "email",
+          "tier",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "bsonType": "string"
+          },
+          "name": {
+            "bsonType": "string"
+          },
+          "email": {
+            "bsonType": "string"
+          },
+          "tier": {
+            "enum": [
+              "Gratis",
+              "Pro Member",
+              "Admin"
+            ]
+          },
+          "status": {
+            "enum": [
+              "Aktif",
+              "Nonaktif"
+            ]
+          }
+        }
+      }
+    },
+    "indexes": [
+      {
+        "key": {
+          "id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      },
+      {
+        "key": {
+          "email": 1
+        },
+        "options": {
+          "unique": true
+        }
+      }
+    ]
+  },
+  {
+    "name": "audit_logs",
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "id",
+          "action",
+          "module",
+          "detail",
+          "timestamp"
+        ],
+        "properties": {
+          "id": {
+            "bsonType": "string"
+          },
+          "action": {
+            "bsonType": "string"
+          },
+          "module": {
+            "bsonType": "string"
+          },
+          "detail": {
+            "bsonType": "string"
+          },
+          "timestamp": {
+            "bsonType": "string"
+          }
+        }
+      }
+    },
+    "indexes": [
+      {
+        "key": {
+          "id": 1
+        },
+        "options": {
+          "unique": true
+        }
+      }
+    ]
+  },
+  {
+    "name": "site_settings",
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "key",
+          "siteName",
+          "heroTitleLine1",
+          "heroTitleLine2"
+        ],
+        "properties": {
+          "key": {
+            "bsonType": "string"
+          },
+          "siteName": {
+            "bsonType": "string"
+          },
+          "heroTitleLine1": {
+            "bsonType": "string"
+          },
+          "heroTitleLine2": {
+            "bsonType": "string"
+          }
+        }
+      }
+    },
+    "indexes": [
+      {
+        "key": {
+          "key": 1
+        },
+        "options": {
+          "unique": true
+        }
+      }
+    ]
+  }
+]

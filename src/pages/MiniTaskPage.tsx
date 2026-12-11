@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Zap, CheckCircle2, XCircle, Clock, History, ArrowRight } from 'lucide-react';
 import { SaasHeader } from '../components/SaasHeader';
-import { MINI_TASKS } from '../data/practice';
+import { useCms } from '../store/cmsStore';
 
 interface MiniHistory {
   code: string;
@@ -12,6 +12,8 @@ interface MiniHistory {
 }
 
 export function MiniTaskPage() {
+  const { state } = useCms();
+  const tasks = state.miniTasks;
   const [searchParams] = useSearchParams();
   const [tab, setTab] = useState<'latihan' | 'riwayat'>(
     searchParams.get('tab') === 'riwayat' ? 'riwayat' : 'latihan'
@@ -27,7 +29,8 @@ export function MiniTaskPage() {
     }
   });
 
-  const task = MINI_TASKS[index];
+  const safeIndex = tasks.length > 0 ? index % tasks.length : 0;
+  const task = tasks[safeIndex];
 
   const handleAnswer = (optIdx: number) => {
     if (picked !== null) return;
@@ -50,7 +53,7 @@ export function MiniTaskPage() {
 
   const nextTask = () => {
     setPicked(null);
-    setIndex((prev) => (prev + 1) % MINI_TASKS.length);
+    setIndex((prev) => (tasks.length > 0 ? (prev + 1) % tasks.length : 0));
   };
 
   return (
@@ -77,7 +80,7 @@ export function MiniTaskPage() {
                 tab === 'latihan' ? 'bg-[#397eaa] text-white' : 'text-slate-600'
               }`}
             >
-              Latihan ({MINI_TASKS.length})
+              Latihan ({tasks.length})
             </button>
             <button
               type="button"
@@ -122,11 +125,15 @@ export function MiniTaskPage() {
               </div>
             )}
           </div>
+        ) : !task ? (
+          <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">
+            Belum ada soal Mini-Task tersedia.
+          </div>
         ) : (
           <div className="space-y-5">
             {/* Task Selector Pills */}
             <div className="flex flex-wrap gap-2">
-              {MINI_TASKS.map((t, i) => (
+              {tasks.map((t, i) => (
                 <button
                   key={t.id}
                   type="button"
@@ -135,7 +142,7 @@ export function MiniTaskPage() {
                     setPicked(null);
                   }}
                   className={`rounded-xl px-3.5 py-2 text-xs font-bold transition ${
-                    i === index
+                    i === safeIndex
                       ? 'bg-[#397eaa] text-white'
                       : 'border border-slate-200 bg-white text-slate-600 hover:border-[#397eaa]'
                   }`}

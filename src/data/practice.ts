@@ -545,7 +545,7 @@ export const FAQS_LIST: FaqItem[] = [
   {
     id: 'faq-1',
     category: 'Umum',
-    question: 'Apakah seluruh materi panduan di BelajarExcel.id benar-benar gratis?',
+    question: 'Apakah seluruh materi panduan di PerdalamExcel benar-benar gratis?',
     answer:
       'Ya! Seluruh panduan belajar Excel dari dasar hingga lanjutan, soal latihan dasar, serta sebagian besar tantangan komunitas dapat diakses secara gratis tanpa biaya langganan.',
   },

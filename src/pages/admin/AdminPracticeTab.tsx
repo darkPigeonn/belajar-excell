@@ -1,11 +1,23 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Plus, Pencil, Trash2, ArrowUpRight, X } from 'lucide-react';
+import {
+  Plus,
+  Pencil,
+  Trash2,
+  ArrowUpRight,
+  X,
+  Search,
+  Check,
+  XCircle,
+  Minus,
+} from 'lucide-react';
 import { useCms } from '../../store/cmsStore';
 import type { BeChallenge, XlTestProblem } from '../../data/practice';
 
 export function AdminXlTestTab({ onNotify }: { onNotify: (msg: string) => void }) {
   const { state, upsertXlTest, deleteXlTest } = useCms();
+  const [search, setSearch] = useState('');
+  const [levelFilter, setLevelFilter] = useState<'Semua' | XlTestProblem['level']>('Semua');
   const [modalOpen, setModalOpen] = useState(false);
   const [editingCode, setEditingCode] = useState<string | undefined>(undefined);
 
@@ -16,9 +28,25 @@ export function AdminXlTestTab({ onNotify }: { onNotify: (msg: string) => void }
   const [instruction, setInstruction] = useState('');
   const [targetCell, setTargetCell] = useState('E2');
   const [expectedValue, setExpectedValue] = useState('');
-  const [optimalFormula, setOptimalFormula] = useState('');
+  const [optimalFormulasText, setOptimalFormulasText] = useState('');
   const [keywords, setKeywords] = useState('');
   const [hint, setHint] = useState('');
+  const [tableHeadersText, setTableHeadersText] = useState('');
+  const [tableRowsText, setTableRowsText] = useState('');
+
+  const filteredProblems = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return state.xlTestProblems.filter((p) => {
+      const matchLevel = levelFilter === 'Semua' || p.level === levelFilter;
+      const matchQ =
+        !q ||
+        p.code.toLowerCase().includes(q) ||
+        p.title.toLowerCase().includes(q) ||
+        p.topic.toLowerCase().includes(q) ||
+        p.optimalFormulas.some((f) => f.toLowerCase().includes(q));
+      return matchLevel && matchQ;
+    });
+  }, [state.xlTestProblems, search, levelFilter]);
 
   const openNew = () => {
     setEditingCode(undefined);
@@ -29,9 +57,11 @@ export function AdminXlTestTab({ onNotify }: { onNotify: (msg: string) => void }
     setInstruction('');
     setTargetCell('E2');
     setExpectedValue('');
-    setOptimalFormula('=SUMIF(A2:A6,"Jakarta",C2:C6)');
+    setOptimalFormulasText('=SUMIF(A2:A6,"Jakarta",C2:C6)\n=SUMIFS(C2:C6,A2:A6,"Jakarta")');
     setKeywords('SUMIF, SUMIFS');
     setHint('');
+    setTableHeadersText('A (Cabang) | B (Produk) | C (Nilai)');
+    setTableRowsText('Jakarta | Produk A | 450000\nBandung | Produk B | 320000\nJakarta | Produk C | 550000');
     setModalOpen(true);
   };
 
@@ -44,15 +74,29 @@ export function AdminXlTestTab({ onNotify }: { onNotify: (msg: string) => void }
     setInstruction(p.instruction);
     setTargetCell(p.targetCell);
     setExpectedValue(p.expectedValue);
-    setOptimalFormula(p.optimalFormulas[0] ?? '');
+    setOptimalFormulasText(p.optimalFormulas.join('\n'));
     setKeywords(p.acceptedKeywords.join(', '));
     setHint(p.hint);
+    setTableHeadersText(p.tableHeaders.join(' | '));
+    setTableRowsText(p.tableRows.map((r) => r.join(' | ')).join('\n'));
     setModalOpen(true);
   };
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
-    const existing = state.xlTestProblems.find((p) => p.code === editingCode);
+    const parsedFormulas = optimalFormulasText
+      .split('\n')
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const parsedHeaders = tableHeadersText
+      .split('|')
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const parsedRows = tableRowsText
+      .split('\n')
+      .map((line) => line.split('|').map((c) => c.trim()))
+      .filter((row) => row.some(Boolean));
+
     const payload: XlTestProblem = {
       code: code.trim().toUpperCase(),
       title: title.trim(),
@@ -60,50 +104,84 @@ export function AdminXlTestTab({ onNotify }: { onNotify: (msg: string) => void }
       topic: topic.trim(),
       instruction: instruction.trim(),
       targetCell: targetCell.trim().toUpperCase() || 'E2',
-      tableHeaders: existing?.tableHeaders ?? ['A (Kategori)', 'B (Item)', 'C (Nilai)'],
-      tableRows: existing?.tableRows ?? [
-        ['Jakarta', 'Produk A', '450000'],
-        ['Bandung', 'Produk B', '320000'],
-        ['Jakarta', 'Produk C', '550000'],
-      ],
+      tableHeaders:
+        parsedHeaders.length > 0 ? parsedHeaders : ['A (Kategori)', 'B (Item)', 'C (Nilai)'],
+      tableRows:
+        parsedRows.length > 0
+          ? parsedRows
+          : [
+              ['Jakarta', 'Produk A', '450000'],
+              ['Bandung', 'Produk B', '320000'],
+              ['Jakarta', 'Produk C', '550000'],
+            ],
       expectedValue: expectedValue.trim() || '1.000.000',
-      optimalFormulas: [optimalFormula.trim()],
+      optimalFormulas: parsedFormulas.length > 0 ? parsedFormulas : ['=SUM(C2:C4)'],
       acceptedKeywords: keywords
         .split(',')
         .map((k) => k.trim().toUpperCase())
         .filter(Boolean),
-      hint: hint.trim() || `Gunakan rumus ${optimalFormula.trim()}`,
+      hint: hint.trim() || `Gunakan rumus ${parsedFormulas[0] ?? ''}`,
     };
     upsertXlTest(payload, editingCode);
     setModalOpen(false);
-    onNotify(editingCode ? `Soal ${payload.code} diperbarui.` : `Soal XL-Test ${payload.code} ditambahkan.`);
+    onNotify(
+      editingCode ? `Soal ${payload.code} diperbarui.` : `Soal XL-Test ${payload.code} ditambahkan.`
+    );
   };
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[#E4E7E5] pb-4">
+      <div className="flex flex-wrap items-end justify-between gap-3 border-b border-slate-100 pb-4">
         <div>
-          <div className="admin-mono text-[10.5px] font-semibold uppercase tracking-wider text-[#16804a]">
+          <span className="admin-mono inline-block rounded-md bg-[#ECFDF5] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#15803D]">
             AUTO-GRADER WORKBENCH
-          </div>
-          <h2 className="mt-0.5 text-lg font-extrabold tracking-tight text-[#111815]">
+          </span>
+          <h2 className="mt-1.5 text-lg font-extrabold tracking-tight text-[#0F172A]">
             Bank Soal XL-Test ({state.xlTestProblems.length})
           </h2>
         </div>
         <div className="flex items-center gap-2">
           <Link
             to="/xl-test"
-            className="inline-flex items-center gap-1 rounded-md border border-[#D4DBD7] bg-white px-3 py-2 text-xs font-semibold text-[#111815] hover:border-[#16804a]"
+            className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-700 hover:border-[#16A34A] hover:text-[#16A34A]"
           >
             Buka XL-Test <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
           <button
             type="button"
             onClick={openNew}
-            className="inline-flex items-center gap-1.5 rounded-md bg-[#111815] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#16804a]"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#16A34A] px-4 py-2 text-xs font-bold text-white shadow-2xs hover:bg-[#15803D]"
           >
             <Plus className="h-3.5 w-3.5" /> Tambah Soal
           </button>
+        </div>
+      </div>
+
+      {/* Search & Level Filter */}
+      <div className="flex flex-col gap-2.5 sm:flex-row">
+        <div className="relative flex-1">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#839089]" />
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Cari kode soal, judul, topik, atau rumus..."
+            className="w-full rounded-md border border-[#D4DBD7] bg-white py-2 pl-9 pr-3 text-xs text-[#111815] focus:border-[#16804a] focus:outline-none"
+          />
+        </div>
+        <div className="inline-flex flex-wrap rounded-md border border-[#E4E7E5] bg-[#FAFBFB] p-0.5 text-xs">
+          {(['Semua', 'Easy', 'Medium', 'Hard', 'Championship'] as const).map((lv) => (
+            <button
+              key={lv}
+              type="button"
+              onClick={() => setLevelFilter(lv)}
+              className={`rounded px-2.5 py-1.5 font-semibold transition ${
+                levelFilter === lv ? 'bg-white text-[#111815] shadow-2xs' : 'text-[#6B7872]'
+              }`}
+            >
+              {lv}
+            </button>
+          ))}
         </div>
       </div>
 
@@ -114,20 +192,27 @@ export function AdminXlTestTab({ onNotify }: { onNotify: (msg: string) => void }
               <tr className="admin-mono border-b border-[#E4E7E5] bg-[#FAFBFB] text-[10.5px] text-[#7A8680]">
                 <th className="w-10 border-r border-[#E4E7E5] px-3 py-2.5 text-center">#</th>
                 <th className="border-r border-[#E4E7E5] px-4 py-2.5 font-semibold">A · KODE</th>
-                <th className="border-r border-[#E4E7E5] px-4 py-2.5 font-semibold">B · JUDUL &amp; TOPIK</th>
+                <th className="border-r border-[#E4E7E5] px-4 py-2.5 font-semibold">
+                  B · JUDUL &amp; TOPIK
+                </th>
                 <th className="border-r border-[#E4E7E5] px-4 py-2.5 font-semibold">C · LEVEL</th>
-                <th className="border-r border-[#E4E7E5] px-4 py-2.5 font-semibold">D · RUMUS OPTIMAL</th>
+                <th className="border-r border-[#E4E7E5] px-4 py-2.5 font-semibold">
+                  D · RUMUS OPTIMAL
+                </th>
                 <th className="px-4 py-2.5 text-right font-semibold">E · AKSI</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#ECEFEF]">
-              {state.xlTestProblems.map((p, i) => (
+              {filteredProblems.map((p, i) => (
                 <tr key={p.code} className="hover:bg-[#FAFBFB]">
                   <td className="admin-mono border-r border-[#ECEFEF] bg-[#FAFBFB] px-3 py-3 text-center text-[11px] text-[#8A9690]">
                     {i + 1}
                   </td>
                   <td className="admin-mono border-r border-[#ECEFEF] px-4 py-3 font-bold text-[#16804a]">
-                    {p.code}
+                    <div>{p.code}</div>
+                    <div className="text-[9.5px] font-normal text-[#839089]">
+                      {p.tableRows.length} baris data
+                    </div>
                   </td>
                   <td className="border-r border-[#ECEFEF] px-4 py-3">
                     <div className="font-semibold text-[#111815]">{p.title}</div>
@@ -136,18 +221,34 @@ export function AdminXlTestTab({ onNotify }: { onNotify: (msg: string) => void }
                     </div>
                   </td>
                   <td className="admin-mono border-r border-[#ECEFEF] px-4 py-3">
-                    <span className="rounded border border-[#D4DBD7] bg-[#FAFBFB] px-2 py-0.5 text-[10.5px] font-semibold text-[#2E3833]">
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
+                        p.level === 'Easy'
+                          ? 'bg-[#ECFDF5] text-[#15803D]'
+                          : p.level === 'Medium'
+                          ? 'bg-[#EFF6FF] text-[#1D4ED8]'
+                          : p.level === 'Hard'
+                          ? 'bg-[#FFFBEB] text-[#B45309]'
+                          : 'bg-[#FFF1F2] text-[#E11D48]'
+                      }`}
+                    >
                       {p.level.toUpperCase()}
                     </span>
                   </td>
                   <td className="admin-mono border-r border-[#ECEFEF] px-4 py-3 text-[11px] text-[#3B4741]">
-                    {p.optimalFormulas[0]}
+                    <div>{p.optimalFormulas[0]}</div>
+                    {p.optimalFormulas.length > 1 && (
+                      <div className="text-[10px] text-[#839089]">
+                        +{p.optimalFormulas.length - 1} alternatif rumus
+                      </div>
+                    )}
                   </td>
                   <td className="px-4 py-3 text-right">
                     <div className="inline-flex items-center gap-1">
                       <Link
                         to={`/xl-test?soal=${p.code}`}
                         className="rounded p-1.5 text-[#6B7872] hover:bg-[#ECEFEF] hover:text-[#111815]"
+                        title="Uji soal di XL-Test"
                       >
                         <ArrowUpRight className="h-3.5 w-3.5" />
                       </Link>
@@ -155,6 +256,7 @@ export function AdminXlTestTab({ onNotify }: { onNotify: (msg: string) => void }
                         type="button"
                         onClick={() => openEdit(p)}
                         className="rounded p-1.5 text-[#6B7872] hover:bg-[#EAF3EE] hover:text-[#16804a]"
+                        title="Edit soal"
                       >
                         <Pencil className="h-3.5 w-3.5" />
                       </button>
@@ -165,6 +267,7 @@ export function AdminXlTestTab({ onNotify }: { onNotify: (msg: string) => void }
                           onNotify(`Soal ${p.code} dihapus.`);
                         }}
                         className="rounded p-1.5 text-[#6B7872] hover:bg-rose-50 hover:text-rose-600"
+                        title="Hapus soal"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
@@ -172,6 +275,13 @@ export function AdminXlTestTab({ onNotify }: { onNotify: (msg: string) => void }
                   </td>
                 </tr>
               ))}
+              {filteredProblems.length === 0 && (
+                <tr>
+                  <td colSpan={6} className="p-8 text-center text-xs text-[#7A8680]">
+                    Tidak ada soal XL-Test yang sesuai dengan filter.
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
         </div>
@@ -179,22 +289,26 @@ export function AdminXlTestTab({ onNotify }: { onNotify: (msg: string) => void }
 
       {modalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-[1px]"
           onClick={() => setModalOpen(false)}
         >
           <div
-            className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-lg border border-[#D4DBD7] bg-white p-5 shadow-2xl"
+            className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-lg border border-[#D4DBD7] bg-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-[#E4E7E5] pb-3">
+            <div className="sticky top-0 flex items-center justify-between border-b border-[#E4E7E5] bg-[#FAFBFB] px-5 py-3.5">
               <h3 className="text-sm font-bold text-[#111815]">
                 {editingCode ? `Edit Soal ${editingCode}` : 'Tambah Soal XL-Test Baru'}
               </h3>
-              <button type="button" onClick={() => setModalOpen(false)} className="p-1 text-[#6B7872]">
+              <button
+                type="button"
+                onClick={() => setModalOpen(false)}
+                className="rounded p-1 text-[#6B7872] hover:bg-[#ECEFEF]"
+              >
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <form onSubmit={handleSave} className="mt-4 space-y-3.5">
+            <form onSubmit={handleSave} className="space-y-3.5 p-5">
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-semibold text-[#2E3833]">Kode Soal</label>
@@ -251,7 +365,9 @@ export function AdminXlTestTab({ onNotify }: { onNotify: (msg: string) => void }
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#2E3833]">Expected Output</label>
+                  <label className="block text-xs font-semibold text-[#2E3833]">
+                    Expected Output
+                  </label>
                   <input
                     required
                     type="text"
@@ -271,19 +387,55 @@ export function AdminXlTestTab({ onNotify }: { onNotify: (msg: string) => void }
                   className="mt-1 w-full rounded-md border border-[#D4DBD7] px-3 py-2 text-xs"
                 />
               </div>
+
+              {/* Sample Dataset Editor */}
+              <div className="rounded-md border border-[#E4E7E5] bg-[#FAFBFB] p-3.5 space-y-2.5">
+                <div className="admin-mono text-[10.5px] font-bold uppercase tracking-wider text-[#16804a]">
+                  DATASET TABEL SAMPEL (PISAH KOLOM DENGAN &quot;|&quot;)
+                </div>
+                <div>
+                  <label className="block text-[11px] font-semibold text-[#2E3833]">
+                    Header Kolom
+                  </label>
+                  <input
+                    type="text"
+                    value={tableHeadersText}
+                    onChange={(e) => setTableHeadersText(e.target.value)}
+                    placeholder="A (Cabang) | B (Produk) | C (Penjualan)"
+                    className="admin-mono mt-1 w-full rounded-md border border-[#D4DBD7] bg-white px-3 py-1.5 text-xs"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-semibold text-[#2E3833]">
+                    Baris Data (satu baris per enter)
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={tableRowsText}
+                    onChange={(e) => setTableRowsText(e.target.value)}
+                    placeholder="Jakarta | Excel Kit | 450000"
+                    className="admin-mono mt-1 w-full rounded-md border border-[#D4DBD7] bg-white px-3 py-1.5 text-xs"
+                  />
+                </div>
+              </div>
+
               <div>
-                <label className="block text-xs font-semibold text-[#2E3833]">Rumus Optimal (Skor 100)</label>
-                <input
+                <label className="block text-xs font-semibold text-[#2E3833]">
+                  Rumus Optimal (Skor 100 — satu rumus per baris)
+                </label>
+                <textarea
                   required
-                  type="text"
-                  value={optimalFormula}
-                  onChange={(e) => setOptimalFormula(e.target.value)}
+                  rows={2}
+                  value={optimalFormulasText}
+                  onChange={(e) => setOptimalFormulasText(e.target.value)}
                   className="admin-mono mt-1 w-full rounded-md border border-[#115b4a] bg-[#115b4a] px-3 py-2 text-xs text-[#def5e1]"
                 />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-[#2E3833]">Keyword (koma)</label>
+                  <label className="block text-xs font-semibold text-[#2E3833]">
+                    Keyword Fungsi (pisah koma)
+                  </label>
                   <input
                     type="text"
                     value={keywords}
@@ -292,7 +444,9 @@ export function AdminXlTestTab({ onNotify }: { onNotify: (msg: string) => void }
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#2E3833]">Petunjuk / Hint</label>
+                  <label className="block text-xs font-semibold text-[#2E3833]">
+                    Petunjuk / Hint
+                  </label>
                   <input
                     type="text"
                     value={hint}
@@ -325,7 +479,20 @@ export function AdminXlTestTab({ onNotify }: { onNotify: (msg: string) => void }
 }
 
 export function AdminChallengesTab({ onNotify }: { onNotify: (msg: string) => void }) {
-  const { state, upsertChallenge, deleteChallenge, updateSolverPoints, addSolver } = useCms();
+  const {
+    state,
+    upsertChallenge,
+    deleteChallenge,
+    reviewChallengeSubmission,
+    deleteChallengeSubmission,
+    updateSolverPoints,
+    addSolver,
+    deleteSolver,
+  } = useCms();
+
+  const [leftTab, setLeftTab] = useState<'library' | 'submissions'>('library');
+  const [search, setSearch] = useState('');
+  const [levelFilter, setLevelFilter] = useState<'Semua' | BeChallenge['level']>('Semua');
   const [modalOpen, setModalOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | undefined>(undefined);
 
@@ -333,11 +500,27 @@ export function AdminChallengesTab({ onNotify }: { onNotify: (msg: string) => vo
   const [title, setTitle] = useState('');
   const [level, setLevel] = useState<BeChallenge['level']>('Menengah');
   const [description, setDescription] = useState('');
+  const [sampleGoal, setSampleGoal] = useState('');
   const [tags, setTags] = useState('');
   const [topSolution, setTopSolution] = useState('');
 
   const [newSolverName, setNewSolverName] = useState('');
   const [newSolverPoints, setNewSolverPoints] = useState(150);
+
+  const pendingSubmissions = state.challengeSubmissions.filter((s) => s.status === 'Pending').length;
+
+  const filteredChallenges = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return state.challenges.filter((ch) => {
+      const matchLevel = levelFilter === 'Semua' || ch.level === levelFilter;
+      const matchQ =
+        !q ||
+        ch.code.toLowerCase().includes(q) ||
+        ch.title.toLowerCase().includes(q) ||
+        ch.tags.some((t) => t.toLowerCase().includes(q));
+      return matchLevel && matchQ;
+    });
+  }, [state.challenges, search, levelFilter]);
 
   const openNew = () => {
     setEditingId(undefined);
@@ -345,6 +528,7 @@ export function AdminChallengesTab({ onNotify }: { onNotify: (msg: string) => vo
     setTitle('');
     setLevel('Menengah');
     setDescription('');
+    setSampleGoal('Selesaikan tantangan ini dalam satu formula dinamis tanpa helper column.');
     setTags('XLOOKUP, LET');
     setTopSolution('=LET(x, A2:A10, UNIQUE(x))');
     setModalOpen(true);
@@ -356,6 +540,7 @@ export function AdminChallengesTab({ onNotify }: { onNotify: (msg: string) => vo
     setTitle(c.title);
     setLevel(c.level);
     setDescription(c.description);
+    setSampleGoal(c.sampleGoal);
     setTags(c.tags.join(', '));
     setTopSolution(c.topSolution);
     setModalOpen(true);
@@ -377,12 +562,15 @@ export function AdminChallengesTab({ onNotify }: { onNotify: (msg: string) => vo
         .split(',')
         .map((t) => t.trim().toUpperCase())
         .filter(Boolean),
-      sampleGoal: existing?.sampleGoal ?? 'Selesaikan tantangan ini dalam satu formula dinamis.',
+      sampleGoal:
+        sampleGoal.trim() || 'Selesaikan tantangan ini dalam satu formula dinamis.',
       topSolution: topSolution.trim(),
     };
     upsertChallenge(payload, editingId);
     setModalOpen(false);
-    onNotify(editingId ? `Challenge ${payload.code} diperbarui.` : `Challenge ${payload.code} dipublikasikan.`);
+    onNotify(
+      editingId ? `Challenge ${payload.code} diperbarui.` : `Challenge ${payload.code} dipublikasikan.`
+    );
   };
 
   const handleAddSolver = (e: React.FormEvent) => {
@@ -400,77 +588,222 @@ export function AdminChallengesTab({ onNotify }: { onNotify: (msg: string) => vo
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-      {/* Challenge Ledger */}
+      {/* Left 7 Cols: Challenge Library & Submission Moderation */}
       <div className="space-y-4 lg:col-span-7">
-        <div className="flex flex-wrap items-end justify-between gap-2 border-b border-[#E4E7E5] pb-3.5">
-          <div>
-            <div className="admin-mono text-[10.5px] font-semibold uppercase tracking-wider text-[#16804a]">
-              COMMUNITY CHALLENGES
-            </div>
-            <h2 className="mt-0.5 text-lg font-extrabold text-[#111815]">
-              BE-Challenge Library ({state.challenges.length})
-            </h2>
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3.5">
+          <div className="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1 text-xs">
+            <button
+              type="button"
+              onClick={() => setLeftTab('library')}
+              className={`rounded-lg px-3.5 py-1.5 font-bold transition ${
+                leftTab === 'library' ? 'bg-[#D97706] text-white shadow-2xs' : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Library Challenge{' '}
+              <span className="admin-mono ml-1 text-[10.5px]">({state.challenges.length})</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setLeftTab('submissions')}
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 font-bold transition ${
+                leftTab === 'submissions' ? 'bg-[#D97706] text-white shadow-2xs' : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Moderasi Submisi
+              {pendingSubmissions > 0 && (
+                <span className="admin-mono rounded-full bg-[#0F172A] px-1.5 py-0.5 text-[10px] font-bold text-white">
+                  {pendingSubmissions}
+                </span>
+              )}
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={openNew}
-            className="inline-flex items-center gap-1.5 rounded-md bg-[#111815] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#16804a]"
-          >
-            <Plus className="h-3.5 w-3.5" /> Tambah Challenge
-          </button>
+
+          {leftTab === 'library' && (
+            <button
+              type="button"
+              onClick={openNew}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#D97706] px-4 py-2 text-xs font-bold text-white shadow-2xs hover:bg-amber-700"
+            >
+              <Plus className="h-3.5 w-3.5" /> Tambah Challenge
+            </button>
+          )}
         </div>
 
-        <div className="divide-y divide-[#E4E7E5] rounded-md border border-[#E4E7E5]">
-          {state.challenges.map((ch) => (
-            <div key={ch.id} className="bg-white p-4 transition hover:bg-[#FAFBFB]">
-              <div className="flex items-start justify-between gap-3">
-                <div className="min-w-0">
-                  <div className="admin-mono flex flex-wrap items-center gap-2 text-[10.5px]">
-                    <span className="font-bold text-[#16804a]">{ch.code}</span>
-                    <span className="rounded border border-[#D4DBD7] bg-[#FAFBFB] px-1.5 py-0.5 font-semibold text-[#2E3833]">
-                      {ch.level.toUpperCase()}
-                    </span>
-                    <span className="text-[#839089]">{ch.downloads} unduhan</span>
-                  </div>
-                  <h3 className="mt-1.5 text-sm font-bold text-[#111815]">{ch.title}</h3>
-                  <p className="mt-1 text-xs leading-relaxed text-[#5A6560]">{ch.description}</p>
-                  <code className="admin-mono mt-2 block truncate rounded border border-[#E4E7E5] bg-[#FAFBFB] px-2.5 py-1 text-[11px] text-[#16804a]">
-                    {ch.topSolution}
-                  </code>
-                </div>
-                <div className="flex shrink-0 items-center gap-1">
-                  <button
-                    type="button"
-                    onClick={() => openEdit(ch)}
-                    className="rounded p-1.5 text-[#6B7872] hover:bg-[#EAF3EE] hover:text-[#16804a]"
-                  >
-                    <Pencil className="h-3.5 w-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      deleteChallenge(ch.id);
-                      onNotify(`Challenge "${ch.title}" dihapus.`);
-                    }}
-                    className="rounded p-1.5 text-[#6B7872] hover:bg-rose-50 hover:text-rose-600"
-                  >
-                    <Trash2 className="h-3.5 w-3.5" />
-                  </button>
-                </div>
+        {leftTab === 'library' ? (
+          <>
+            <div className="flex flex-col gap-2 sm:flex-row">
+              <div className="relative flex-1">
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#839089]" />
+                <input
+                  type="text"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="Filter kode, judul, atau tag fungsi..."
+                  className="w-full rounded-md border border-[#D4DBD7] bg-white py-1.5 pl-9 pr-3 text-xs focus:border-[#16804a] focus:outline-none"
+                />
               </div>
+              <select
+                value={levelFilter}
+                onChange={(e) => setLevelFilter(e.target.value as 'Semua' | BeChallenge['level'])}
+                className="rounded-md border border-[#D4DBD7] bg-white px-3 py-1.5 text-xs font-medium"
+              >
+                <option value="Semua">Semua Level</option>
+                <option value="Pemula">Pemula</option>
+                <option value="Menengah">Menengah</option>
+                <option value="Lanjutan">Lanjutan</option>
+              </select>
             </div>
-          ))}
-        </div>
+
+            <div className="divide-y divide-[#E4E7E5] rounded-md border border-[#E4E7E5]">
+              {filteredChallenges.map((ch) => (
+                <div key={ch.id} className="bg-white p-4 transition hover:bg-[#FAFBFB]">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <div className="admin-mono flex flex-wrap items-center gap-2 text-[10.5px]">
+                        <span className="font-bold text-[#16804a]">{ch.code}</span>
+                        <span className="rounded border border-[#D4DBD7] bg-[#FAFBFB] px-1.5 py-0.5 font-semibold text-[#2E3833]">
+                          {ch.level.toUpperCase()}
+                        </span>
+                        <span className="text-[#839089]">
+                          {ch.downloads} dl · {ch.submissions} submisi
+                        </span>
+                      </div>
+                      <h3 className="mt-1.5 text-sm font-bold text-[#111815]">{ch.title}</h3>
+                      <p className="mt-1 text-xs leading-relaxed text-[#5A6560]">
+                        {ch.description}
+                      </p>
+                      <code className="admin-mono mt-2 block truncate rounded border border-[#E4E7E5] bg-[#FAFBFB] px-2.5 py-1 text-[11px] text-[#16804a]">
+                        {ch.topSolution}
+                      </code>
+                    </div>
+                    <div className="flex shrink-0 items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() => openEdit(ch)}
+                        className="rounded p-1.5 text-[#6B7872] hover:bg-[#EAF3EE] hover:text-[#16804a]"
+                        title="Edit Challenge"
+                      >
+                        <Pencil className="h-3.5 w-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          deleteChallenge(ch.id);
+                          onNotify(`Challenge "${ch.title}" dihapus.`);
+                        }}
+                        className="rounded p-1.5 text-[#6B7872] hover:bg-rose-50 hover:text-rose-600"
+                        title="Hapus Challenge"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+              {filteredChallenges.length === 0 && (
+                <div className="p-8 text-center text-xs text-[#7A8680]">
+                  Tidak ada challenge yang sesuai filter.
+                </div>
+              )}
+            </div>
+          </>
+        ) : (
+          <div className="divide-y divide-[#E4E7E5] rounded-md border border-[#E4E7E5]">
+            {state.challengeSubmissions.map((sub) => (
+              <div key={sub.id} className="space-y-2.5 bg-white p-4">
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div>
+                    <div className="admin-mono flex flex-wrap items-center gap-2 text-[10.5px]">
+                      <span className="font-bold text-[#111815]">{sub.id}</span>
+                      <span className="font-bold text-[#16804a]">{sub.challengeCode}</span>
+                      <span
+                        className={`rounded border px-1.5 py-0.5 font-semibold ${
+                          sub.status === 'Pending'
+                            ? 'border-amber-200 bg-amber-50 text-amber-800'
+                            : sub.status === 'Disetujui'
+                            ? 'border-[#C6DFD0] bg-[#F2F8F5] text-[#16804a]'
+                            : 'border-rose-200 bg-rose-50 text-rose-700'
+                        }`}
+                      >
+                        {sub.status.toUpperCase()}
+                      </span>
+                    </div>
+                    <h4 className="mt-1 text-xs font-bold text-[#111815]">
+                      {sub.solverName}{' '}
+                      <span className="font-normal text-[#6B7872]">— {sub.challengeTitle}</span>
+                    </h4>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="admin-mono text-[10.5px] text-[#839089]">{sub.submittedAt}</span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        deleteChallengeSubmission(sub.id);
+                        onNotify(`Submisi ${sub.id} dihapus.`);
+                      }}
+                      className="rounded p-1 text-[#6B7872] hover:bg-rose-50 hover:text-rose-600"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </div>
+
+                <code className="admin-mono block overflow-x-auto rounded border border-[#115b4a]/25 bg-[#115b4a] px-3 py-2 text-[11px] text-[#def5e1]">
+                  {sub.formula}
+                </code>
+
+                {sub.status === 'Pending' ? (
+                  <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        reviewChallengeSubmission(sub.id, 'Disetujui', 50);
+                        onNotify(`Submisi ${sub.solverName} disetujui (+50 poin ke Leaderboard).`);
+                      }}
+                      className="inline-flex items-center gap-1 rounded-md bg-[#16804a] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#116439]"
+                    >
+                      <Check className="h-3.5 w-3.5" /> Setujui (+50 pt)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        reviewChallengeSubmission(sub.id, 'Ditolak', 0);
+                        onNotify(`Submisi ${sub.id} ditolak.`);
+                      }}
+                      className="inline-flex items-center gap-1 rounded-md border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100"
+                    >
+                      <XCircle className="h-3.5 w-3.5" /> Tolak
+                    </button>
+                  </div>
+                ) : (
+                  sub.awardedPoints ? (
+                    <div className="admin-mono text-[10.5px] font-semibold text-[#16804a]">
+                      +{sub.awardedPoints} poin telah ditambahkan ke Leaderboard
+                    </div>
+                  ) : null
+                )}
+              </div>
+            ))}
+            {state.challengeSubmissions.length === 0 && (
+              <div className="p-8 text-center text-xs text-[#7A8680]">
+                Belum ada submisi komunitas yang masuk.
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
-      {/* Leaderboard Ledger */}
+      {/* Right 5 Cols: Leaderboard Ledger */}
       <div className="lg:col-span-5">
         <div className="rounded-md border border-[#E4E7E5] bg-white">
           <div className="flex items-center justify-between border-b border-[#E4E7E5] bg-[#FAFBFB] px-4 py-3">
             <h3 className="text-xs font-bold uppercase tracking-wider text-[#111815]">
-              Kelola Leaderboard Solver
+              Kelola Leaderboard ({state.leaderboard.length})
             </h3>
-            <Link to="/be-challenge" className="admin-mono text-[11px] font-semibold text-[#16804a] hover:underline">
+            <Link
+              to="/be-challenge"
+              className="admin-mono text-[11px] font-semibold text-[#16804a] hover:underline"
+            >
               LIHAT LIVE ↗
             </Link>
           </div>
@@ -498,19 +831,35 @@ export function AdminChallengesTab({ onNotify }: { onNotify: (msg: string) => vo
           </form>
 
           <ul className="divide-y divide-[#ECEFEF]">
-            {state.leaderboard.slice(0, 10).map((s) => (
+            {state.leaderboard.slice(0, 12).map((s) => (
               <li
                 key={s.name}
                 className="flex items-center justify-between gap-2 px-4 py-2.5 text-xs hover:bg-[#FAFBFB]"
               >
-                <div className="flex items-center gap-2.5 min-w-0">
+                <div className="flex min-w-0 items-center gap-2.5">
                   <span className="admin-mono w-5 text-[11px] font-bold text-[#7A8680]">
                     #{s.rank}
                   </span>
-                  <span className="truncate font-semibold text-[#111815]">{s.name}</span>
+                  <div className="min-w-0">
+                    <div className="truncate font-semibold text-[#111815]">{s.name}</div>
+                    <div className="admin-mono text-[10px] text-[#839089]">
+                      {s.badge} · {s.challenges} ch
+                    </div>
+                  </div>
                 </div>
-                <div className="flex items-center gap-2 shrink-0">
+                <div className="flex shrink-0 items-center gap-1.5">
                   <span className="admin-mono font-bold text-[#16804a]">{s.points} pt</span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      updateSolverPoints(s.name, Math.max(0, s.points - 25), s.challenges);
+                      onNotify(`-25 poin dikurangi dari ${s.name}`);
+                    }}
+                    title="Kurangi 25 poin"
+                    className="rounded border border-[#E4E7E5] bg-[#FAFBFB] p-1 text-[#6B7872] hover:border-amber-300 hover:text-amber-700"
+                  >
+                    <Minus className="h-3 w-3" />
+                  </button>
                   <button
                     type="button"
                     onClick={() => {
@@ -521,6 +870,17 @@ export function AdminChallengesTab({ onNotify }: { onNotify: (msg: string) => vo
                   >
                     +25
                   </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      deleteSolver(s.name);
+                      onNotify(`${s.name} dihapus dari Leaderboard.`);
+                    }}
+                    title="Hapus solver"
+                    className="rounded p-1 text-[#839089] hover:bg-rose-50 hover:text-rose-600"
+                  >
+                    <Trash2 className="h-3 w-3" />
+                  </button>
                 </div>
               </li>
             ))}
@@ -530,7 +890,7 @@ export function AdminChallengesTab({ onNotify }: { onNotify: (msg: string) => vo
 
       {modalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-[1px]"
           onClick={() => setModalOpen(false)}
         >
           <div
@@ -574,6 +934,13 @@ export function AdminChallengesTab({ onNotify }: { onNotify: (msg: string) => vo
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Deskripsi studi kasus..."
+                className="w-full rounded-md border border-[#D4DBD7] px-3 py-2 text-xs"
+              />
+              <input
+                type="text"
+                value={sampleGoal}
+                onChange={(e) => setSampleGoal(e.target.value)}
+                placeholder="Target utama challenge..."
                 className="w-full rounded-md border border-[#D4DBD7] px-3 py-2 text-xs"
               />
               <input

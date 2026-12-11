@@ -4,6 +4,7 @@ import { Plus, Search, Pencil, Trash2, ArrowUpRight, X } from 'lucide-react';
 import { useCms } from '../../store/cmsStore';
 import type { ArticleContent } from '../../data/articles';
 import type { DocCategory } from '../../data/categories';
+import { getAccessBadgeMeta, type AccessModel } from '../../data/monetization';
 
 function slugify(str: string) {
   return str
@@ -39,6 +40,9 @@ export function AdminArticlesTab({ onNotify }: { onNotify: (msg: string) => void
   const [catTitle, setCatTitle] = useState('');
   const [catColor, setCatColor] = useState('#16804a');
   const [catDesc, setCatDesc] = useState('');
+  const [catAccessModel, setCatAccessModel] = useState<AccessModel>('free');
+  const [catPrice, setCatPrice] = useState<number>(0);
+  const [catPreviewCount, setCatPreviewCount] = useState<number>(1);
 
   const allArticleRows = useMemo(() => {
     const rows: { title: string; slug: string; catTitle: string; catSlug: string; accent: string }[] = [];
@@ -152,6 +156,9 @@ export function AdminArticlesTab({ onNotify }: { onNotify: (msg: string) => void
     setCatTitle('');
     setCatColor('#16804a');
     setCatDesc('');
+    setCatAccessModel('free');
+    setCatPrice(0);
+    setCatPreviewCount(1);
     setCatModalOpen(true);
   };
 
@@ -160,6 +167,9 @@ export function AdminArticlesTab({ onNotify }: { onNotify: (msg: string) => void
     setCatTitle(cat.title);
     setCatColor(cat.accentColor);
     setCatDesc(cat.description);
+    setCatAccessModel(cat.accessModel ?? 'free');
+    setCatPrice(cat.price ?? 0);
+    setCatPreviewCount(cat.previewCount ?? 1);
     setCatModalOpen(true);
   };
 
@@ -175,22 +185,30 @@ export function AdminArticlesTab({ onNotify }: { onNotify: (msg: string) => void
       description: catDesc.trim() || `Kumpulan panduan terstruktur untuk ${catTitle.trim()}.`,
       topics: existing?.topics ?? [],
       topicCount: existing?.topicCount ?? 0,
+      accessModel: catAccessModel,
+      price:
+        catAccessModel === 'one_time' || catAccessModel === 'both'
+          ? Math.max(0, Number(catPrice) || 0)
+          : 0,
+      previewCount: Math.max(0, Number(catPreviewCount) || 0),
     };
     upsertCategory(nextCat, editingCatSlug);
     setCatModalOpen(false);
-    onNotify(editingCatSlug ? `Kategori "${nextCat.title}" diperbarui.` : `Kategori "${nextCat.title}" ditambahkan.`);
+    onNotify(
+      editingCatSlug ? `Kategori "${nextCat.title}" diperbarui.` : `Kategori "${nextCat.title}" ditambahkan.`
+    );
   };
 
   return (
     <div className="space-y-5">
       {/* Toolbar Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E4E7E5] pb-4">
-        <div className="inline-flex rounded-md border border-[#E4E7E5] bg-[#FAFBFB] p-0.5 text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+        <div className="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1 text-xs">
           <button
             type="button"
             onClick={() => setSubTab('articles')}
-            className={`rounded px-3.5 py-1.5 font-semibold transition ${
-              subTab === 'articles' ? 'bg-white text-[#111815] shadow-2xs' : 'text-[#6B7872]'
+            className={`rounded-lg px-3.5 py-1.5 font-bold transition ${
+              subTab === 'articles' ? 'bg-[#2563EB] text-white shadow-2xs' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             Artikel Materi <span className="admin-mono ml-1 text-[10.5px]">({allArticleRows.length})</span>
@@ -198,21 +216,21 @@ export function AdminArticlesTab({ onNotify }: { onNotify: (msg: string) => void
           <button
             type="button"
             onClick={() => setSubTab('categories')}
-            className={`rounded px-3.5 py-1.5 font-semibold transition ${
-              subTab === 'categories' ? 'bg-white text-[#111815] shadow-2xs' : 'text-[#6B7872]'
+            className={`rounded-lg px-3.5 py-1.5 font-bold transition ${
+              subTab === 'categories' ? 'bg-[#2563EB] text-white shadow-2xs' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            Kategori Panduan <span className="admin-mono ml-1 text-[10.5px]">({state.categories.length})</span>
+            Kurikulum &amp; Harga <span className="admin-mono ml-1 text-[10.5px]">({state.categories.length})</span>
           </button>
         </div>
 
         <button
           type="button"
           onClick={subTab === 'articles' ? openNewArticle : openNewCategory}
-          className="inline-flex items-center gap-1.5 rounded-md bg-[#111815] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#16804a]"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-[#2563EB] px-4 py-2 text-xs font-bold text-white shadow-2xs transition hover:bg-blue-700"
         >
           <Plus className="h-3.5 w-3.5" />
-          {subTab === 'articles' ? 'Tambah Artikel Baru' : 'Tambah Kategori Baru'}
+          {subTab === 'articles' ? 'Tambah Artikel Baru' : 'Tambah Kurikulum Baru'}
         </button>
       </div>
 
@@ -319,33 +337,50 @@ export function AdminArticlesTab({ onNotify }: { onNotify: (msg: string) => void
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 border-l border-t border-[#E4E7E5] md:grid-cols-2 xl:grid-cols-3">
-          {state.categories.map((cat) => (
+        <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2 xl:grid-cols-3">
+          {state.categories.map((cat) => {
+            const badge = getAccessBadgeMeta(cat.accessModel, cat.price);
+            return (
             <div
               key={cat.slug}
-              className="flex flex-col justify-between border-b border-r border-[#E4E7E5] bg-white p-5 transition hover:bg-[#FAFBFB]"
+              className="flex flex-col justify-between overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xs transition hover:border-slate-300 hover:shadow-sm"
             >
+              <div className="h-1 w-full" style={{ backgroundColor: cat.accentColor }} />
+              <div className="flex flex-1 flex-col justify-between p-4">
               <div>
-                <div className="flex items-center justify-between">
-                  <span className="inline-flex items-center gap-2 text-xs font-bold text-[#111815]">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-2 text-xs font-extrabold text-[#0F172A]">
                     <span
                       className="h-2.5 w-2.5 rounded-xs"
                       style={{ backgroundColor: cat.accentColor }}
                     />
                     {cat.title}
                   </span>
-                  <span className="admin-mono text-[11px] text-[#7A8680]">
+                  <span className="admin-mono rounded bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600">
                     {cat.topicCount} TOPICS
                   </span>
                 </div>
-                <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#5A6560]">
+                <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+                  <span
+                    style={{ backgroundColor: badge.bg, color: badge.color }}
+                    className="admin-mono rounded-full px-2.5 py-0.5 text-[10px] font-bold"
+                  >
+                    {badge.label.toUpperCase()}
+                  </span>
+                  {(cat.accessModel ?? 'free') !== 'free' && (
+                    <span className="admin-mono text-[10px] text-slate-400">
+                      · Preview {cat.previewCount ?? 1} materi
+                    </span>
+                  )}
+                </div>
+                <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-slate-500">
                   {cat.description}
                 </p>
               </div>
-              <div className="mt-4 flex items-center justify-between border-t border-[#ECEFEF] pt-3 text-xs">
+              <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs">
                 <Link
                   to={`/docs/${cat.slug}`}
-                  className="admin-mono text-[11px] font-semibold text-[#16804a] hover:underline"
+                  className="admin-mono text-[11px] font-bold text-[#2563EB] hover:underline"
                 >
                   /docs/{cat.slug} ↗
                 </Link>
@@ -353,7 +388,7 @@ export function AdminArticlesTab({ onNotify }: { onNotify: (msg: string) => void
                   <button
                     type="button"
                     onClick={() => openEditCategory(cat)}
-                    className="rounded p-1 text-[#6B7872] hover:bg-[#EAF3EE] hover:text-[#16804a]"
+                    className="rounded-lg p-1.5 text-slate-400 hover:bg-[#EFF6FF] hover:text-[#2563EB]"
                   >
                     <Pencil className="h-3.5 w-3.5" />
                   </button>
@@ -363,14 +398,16 @@ export function AdminArticlesTab({ onNotify }: { onNotify: (msg: string) => void
                       deleteCategory(cat.slug);
                       onNotify(`Kategori "${cat.title}" dihapus.`);
                     }}
-                    className="rounded p-1 text-[#6B7872] hover:bg-rose-50 hover:text-rose-600"
+                    className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
                 </div>
               </div>
+              </div>
             </div>
-          ))}
+            );
+          })}
         </div>
       )}
 
@@ -568,11 +605,72 @@ export function AdminArticlesTab({ onNotify }: { onNotify: (msg: string) => void
               <div>
                 <label className="block text-xs font-semibold text-[#2E3833]">Deskripsi</label>
                 <textarea
-                  rows={3}
+                  rows={2}
                   value={catDesc}
                   onChange={(e) => setCatDesc(e.target.value)}
                   className="mt-1 w-full rounded-md border border-[#D4DBD7] px-3 py-2 text-xs focus:border-[#16804a] focus:outline-none"
                 />
+              </div>
+
+              {/* Monetization Controls */}
+              <div className="space-y-3 rounded-md border border-[#E4E7E5] bg-[#FAFBFB] p-3.5">
+                <div className="admin-mono text-[10px] font-bold uppercase tracking-wider text-[#16804a]">
+                  MONETISASI &amp; AKSES KURIKULUM
+                </div>
+                <div>
+                  <label className="block text-[11px] font-semibold text-[#2E3833]">
+                    Skema Akses
+                  </label>
+                  <select
+                    value={catAccessModel}
+                    onChange={(e) => {
+                      const next = e.target.value as AccessModel;
+                      setCatAccessModel(next);
+                      if ((next === 'one_time' || next === 'both') && catPrice === 0) {
+                        setCatPrice(49000);
+                      }
+                    }}
+                    className="mt-1 w-full rounded-md border border-[#D4DBD7] bg-white px-3 py-1.5 text-xs font-semibold"
+                  >
+                    <option value="free">Gratis (Terbuka untuk semua)</option>
+                    <option value="one_time">Beli Sekali (Satuan · Akses Selamanya)</option>
+                    <option value="subscription">Subscription Pro (Khusus Langganan)</option>
+                    <option value="both">Fleksibel (Beli Sekali ATAU Subscription Pro)</option>
+                  </select>
+                </div>
+
+                {catAccessModel !== 'free' && (
+                  <div className="grid grid-cols-2 gap-3">
+                    {(catAccessModel === 'one_time' || catAccessModel === 'both') && (
+                      <div>
+                        <label className="block text-[11px] font-semibold text-[#2E3833]">
+                          Harga Beli Sekali (Rp)
+                        </label>
+                        <input
+                          type="number"
+                          min={0}
+                          step={1000}
+                          value={catPrice}
+                          onChange={(e) => setCatPrice(Number(e.target.value))}
+                          className="admin-mono mt-1 w-full rounded-md border border-[#D4DBD7] bg-white px-3 py-1.5 text-xs"
+                        />
+                      </div>
+                    )}
+                    <div>
+                      <label className="block text-[11px] font-semibold text-[#2E3833]">
+                        Materi Preview Gratis
+                      </label>
+                      <input
+                        type="number"
+                        min={0}
+                        max={10}
+                        value={catPreviewCount}
+                        onChange={(e) => setCatPreviewCount(Number(e.target.value))}
+                        className="admin-mono mt-1 w-full rounded-md border border-[#D4DBD7] bg-white px-3 py-1.5 text-xs"
+                      />
+                    </div>
+                  </div>
+                )}
               </div>
               <div className="flex justify-end gap-2 pt-2">
                 <button

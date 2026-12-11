@@ -233,7 +233,7 @@ const FEATURED_ARTICLES: Record<string, Omit<ArticleContent, 'slug' | 'categoryT
     summary:
       'Panduan terstruktur untuk pemula mutlak yang ingin menguasai Microsoft Excel dari dasar hingga siap pakai di dunia kerja.',
     intro: [
-      'Selamat datang di BelajarExcel.id! Banyak pemula merasa kewalahan melihat ratusan menu dan fungsi di Microsoft Excel. Padahal, 80% pekerjaan kantor sehari-hari hanya bertumpu pada fondasi yang kuat: struktur tabel yang rapi, format data yang tepat, dan sekitar 15–20 fungsi inti.',
+      'Selamat datang di PerdalamExcel! Banyak pemula merasa kewalahan melihat ratusan menu dan fungsi di Microsoft Excel. Padahal, 80% pekerjaan kantor sehari-hari hanya bertumpu pada fondasi yang kuat: struktur tabel yang rapi, format data yang tepat, dan sekitar 15–20 fungsi inti.',
       'Ikuti peta belajar bertahap berikut: mulai dari Pengenalan Antarmuka, Format Cells, Formula Dasar (SUM, AVERAGE, IF), Fungsi Lookup (VLOOKUP/XLOOKUP), hingga Pivot Table dan latihan soal di XL-Test.',
     ],
     syntax: '=NAMA_FUNGSI(argumen_1, argumen_2)',
@@ -335,7 +335,7 @@ export function getArticleContent(slug: string): ArticleContent {
     readTime: '3 min read',
     summary: `Panduan praktis memahami ${topicTitle} dalam kategori ${categoryTitle} lengkap dengan penjelasan sintaks, contoh tabel nyata, dan tips penerapan di pekerjaan sehari-hari.`,
     intro: [
-      `Materi "${topicTitle}" merupakan bagian penting dari seri ${categoryTitle} di BelajarExcel.id. Dengan menguasai konsep ini, proses pengolahan data di Microsoft Excel menjadi jauh lebih cepat, minim kesalahan manual, dan mudah diperbarui.`,
+      `Materi "${topicTitle}" merupakan bagian penting dari seri ${categoryTitle} di PerdalamExcel. Dengan menguasai konsep ini, proses pengolahan data di Microsoft Excel menjadi jauh lebih cepat, minim kesalahan manual, dan mudah diperbarui.`,
       `Di bawah ini kamu dapat mempelajari struktur penerapan, argumen utama, serta contoh studi kasus siap praktik yang bisa langsung dicoba di worksheet Excel kamu.`,
     ],
     syntax: isFunctionArticle

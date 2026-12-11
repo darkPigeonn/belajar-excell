@@ -1,0 +1,62 @@
+[
+  {
+    "id": "USR-001",
+    "name": "Andi Setiadi",
+    "email": "andi@perdalamexcel.id",
+    "passwordHash": "38019558b44da7889898b98f34f05bfef90c5dc74f9c24f682a2a1a391ff6911",
+    "tier": "Admin",
+    "joinedAt": "01 Jan 2025",
+    "xlTestsDone": 48,
+    "status": "Aktif"
+  },
+  {
+    "id": "USR-002",
+    "name": "Mohammad Ibnu Sabilillah",
+    "email": "ibnu.solver@gmail.com",
+    "passwordHash": "38019558b44da7889898b98f34f05bfef90c5dc74f9c24f682a2a1a391ff6911",
+    "tier": "Pro Member",
+    "joinedAt": "14 Feb 2025",
+    "xlTestsDone": 34,
+    "status": "Aktif"
+  },
+  {
+    "id": "USR-003",
+    "name": "Nabila Azzahra",
+    "email": "nabila.azz@gmail.com",
+    "passwordHash": "38019558b44da7889898b98f34f05bfef90c5dc74f9c24f682a2a1a391ff6911",
+    "tier": "Pro Member",
+    "joinedAt": "03 Apr 2025",
+    "xlTestsDone": 27,
+    "status": "Aktif"
+  },
+  {
+    "id": "USR-004",
+    "name": "Rizky Pratama Putra",
+    "email": "rizky.pp@yahoo.com",
+    "passwordHash": "38019558b44da7889898b98f34f05bfef90c5dc74f9c24f682a2a1a391ff6911",
+    "tier": "Pro Member",
+    "joinedAt": "22 Mei 2025",
+    "xlTestsDone": 21,
+    "status": "Aktif"
+  },
+  {
+    "id": "USR-005",
+    "name": "Salsabila Putri",
+    "email": "salsa.putri@gmail.com",
+    "passwordHash": "38019558b44da7889898b98f34f05bfef90c5dc74f9c24f682a2a1a391ff6911",
+    "tier": "Gratis",
+    "joinedAt": "18 Agu 2025",
+    "xlTestsDone": 9,
+    "status": "Aktif"
+  },
+  {
+    "id": "USR-006",
+    "name": "Bagus Setiawan",
+    "email": "bagus.setiawan@company.id",
+    "passwordHash": "38019558b44da7889898b98f34f05bfef90c5dc74f9c24f682a2a1a391ff6911",
+    "tier": "Gratis",
+    "joinedAt": "05 Nov 2025",
+    "xlTestsDone": 5,
+    "status": "Nonaktif"
+  }
+]

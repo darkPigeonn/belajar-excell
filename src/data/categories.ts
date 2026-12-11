@@ -1,3 +1,5 @@
+import { DEFAULT_CATEGORY_PRICING, type AccessModel } from './monetization';
+
 export interface TopicItem {
   title: string;
   slug: string;
@@ -11,9 +13,12 @@ export interface DocCategory {
   accentColor: string;
   description: string;
   topics: TopicItem[];
+  accessModel?: AccessModel;
+  price?: number;
+  previewCount?: number;
 }
 
-export const DOC_CATEGORIES: DocCategory[] = [
+const RAW_DOC_CATEGORIES: DocCategory[] = [
   {
     id: 'pengenalan-excel',
     title: 'Pengenalan Excel',
@@ -417,6 +422,16 @@ export const DOC_CATEGORIES: DocCategory[] = [
     ],
   },
 ];
+
+export const DOC_CATEGORIES: DocCategory[] = RAW_DOC_CATEGORIES.map((cat) => {
+  const pricing = DEFAULT_CATEGORY_PRICING[cat.slug];
+  return {
+    ...cat,
+    accessModel: pricing?.accessModel ?? 'free',
+    price: pricing?.price ?? 0,
+    previewCount: pricing?.previewCount ?? 1,
+  };
+});
 
 export function findCategoryBySlug(slug: string): DocCategory | undefined {
   return DOC_CATEGORIES.find((c) => c.slug === slug);

@@ -1,0 +1,52 @@
+[
+  {
+    "id": "INV-2026-089",
+    "buyerName": "Mohammad Ibnu Sabilillah",
+    "buyerEmail": "ibnu.solver@gmail.com",
+    "type": "subscription",
+    "itemId": "plan-pro-yearly",
+    "itemTitle": "Pro Tahunan",
+    "amount": 399000,
+    "paymentMethod": "QRIS",
+    "status": "Lunas",
+    "createdAt": "10 Des 2026, 20:14",
+    "expiresAt": "10 Des 2027"
+  },
+  {
+    "id": "INV-2026-088",
+    "buyerName": "Nabila Azzahra",
+    "buyerEmail": "nabila.azz@gmail.com",
+    "type": "one_time",
+    "itemId": "pivot-table",
+    "itemTitle": "Kurikulum: Pivot Table",
+    "amount": 69000,
+    "paymentMethod": "E-Wallet",
+    "status": "Lunas",
+    "createdAt": "09 Des 2026, 16:40"
+  },
+  {
+    "id": "INV-2026-087",
+    "buyerName": "Rizky Pratama Putra",
+    "buyerEmail": "rizky.pp@yahoo.com",
+    "type": "subscription",
+    "itemId": "plan-pro-monthly",
+    "itemTitle": "Pro Bulanan",
+    "amount": 49000,
+    "paymentMethod": "Virtual Account",
+    "status": "Lunas",
+    "createdAt": "08 Des 2026, 11:22",
+    "expiresAt": "08 Jan 2027"
+  },
+  {
+    "id": "INV-2026-086",
+    "buyerName": "Salsabila Putri",
+    "buyerEmail": "salsa.putri@gmail.com",
+    "type": "one_time",
+    "itemId": "fungsi-keuangan",
+    "itemTitle": "Kurikulum: Fungsi Keuangan",
+    "amount": 49000,
+    "paymentMethod": "QRIS",
+    "status": "Menunggu",
+    "createdAt": "11 Des 2026, 09:05"
+  }
+]

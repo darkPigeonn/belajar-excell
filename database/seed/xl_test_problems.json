@@ -1,0 +1,263 @@
+[
+  {
+    "code": "SBEE012",
+    "title": "Total Penjualan Wilayah Jakarta",
+    "level": "Easy",
+    "topic": "SUMIF / SUMIFS",
+    "instruction": "Hitung total penjualan (kolom C) khusus untuk cabang \"Jakarta\" pada cell E2 menggunakan fungsi SUMIF atau SUMIFS.",
+    "targetCell": "E2",
+    "tableHeaders": [
+      "A (Cabang)",
+      "B (Produk)",
+      "C (Penjualan)"
+    ],
+    "tableRows": [
+      [
+        "Jakarta",
+        "Excel Kit",
+        "450000"
+      ],
+      [
+        "Bandung",
+        "Excel Kit",
+        "300000"
+      ],
+      [
+        "Jakarta",
+        "Template Pro",
+        "550000"
+      ],
+      [
+        "Surabaya",
+        "Excel Kit",
+        "250000"
+      ],
+      [
+        "Jakarta",
+        "Dashboard Pack",
+        "600000"
+      ]
+    ],
+    "expectedValue": "1.600.000",
+    "optimalFormulas": [
+      "=SUMIF(A2:A6,\"Jakarta\",C2:C6)",
+      "=SUMIFS(C2:C6,A2:A6,\"Jakarta\")"
+    ],
+    "acceptedKeywords": [
+      "SUMIF",
+      "SUMIFS",
+      "SUMPRODUCT"
+    ],
+    "hint": "Gunakan =SUMIF(A2:A6,\"Jakarta\",C2:C6) atau =SUMIFS(C2:C6,A2:A6,\"Jakarta\")"
+  },
+  {
+    "code": "SBEE002",
+    "title": "Lookup Harga Berdasarkan Kode Produk",
+    "level": "Easy",
+    "topic": "VLOOKUP / XLOOKUP",
+    "instruction": "Cari harga untuk kode produk di cell E1 (\"P-003\") dari tabel A2:C5 secara persis (exact match) di cell E2.",
+    "targetCell": "E2",
+    "tableHeaders": [
+      "A (Kode)",
+      "B (Produk)",
+      "C (Harga)"
+    ],
+    "tableRows": [
+      [
+        "P-001",
+        "Mouse Ergonomic",
+        "175000"
+      ],
+      [
+        "P-002",
+        "Keyboard Wireless",
+        "320000"
+      ],
+      [
+        "P-003",
+        "Monitor 24 Inch",
+        "1850000"
+      ],
+      [
+        "P-004",
+        "Webcam HD",
+        "410000"
+      ]
+    ],
+    "expectedValue": "1.850.000",
+    "optimalFormulas": [
+      "=VLOOKUP(E1,A2:C5,3,FALSE)",
+      "=XLOOKUP(E1,A2:A5,C2:C5)"
+    ],
+    "acceptedKeywords": [
+      "VLOOKUP",
+      "XLOOKUP",
+      "INDEX"
+    ],
+    "hint": "Gunakan =VLOOKUP(E1,A2:C5,3,FALSE) atau =XLOOKUP(E1,A2:A5,C2:C5)"
+  },
+  {
+    "code": "SBEM008",
+    "title": "Status Kelulusan Dua Kriteria",
+    "level": "Medium",
+    "topic": "IF + AND",
+    "instruction": "Tentukan status \"Lulus\" jika Nilai Teori (B2) >= 75 DAN Nilai Praktik (C2) >= 80, selain itu \"Remedial\".",
+    "targetCell": "D2",
+    "tableHeaders": [
+      "A (Peserta)",
+      "B (Teori)",
+      "C (Praktik)"
+    ],
+    "tableRows": [
+      [
+        "Andini",
+        "82",
+        "88"
+      ],
+      [
+        "Budi",
+        "78",
+        "74"
+      ],
+      [
+        "Citra",
+        "90",
+        "85"
+      ]
+    ],
+    "expectedValue": "Lulus",
+    "optimalFormulas": [
+      "=IF(AND(B2>=75,C2>=80),\"Lulus\",\"Remedial\")"
+    ],
+    "acceptedKeywords": [
+      "IF",
+      "AND"
+    ],
+    "hint": "Gunakan =IF(AND(B2>=75,C2>=80),\"Lulus\",\"Remedial\")"
+  },
+  {
+    "code": "SBEM015",
+    "title": "Ekstrak Nama Depan dari Nama Lengkap",
+    "level": "Medium",
+    "topic": "LEFT + FIND / TEXTBEFORE",
+    "instruction": "Ambil kata pertama (nama depan) dari cell A2 (\"Siti Rahmawati\") secara dinamis tanpa hardcode panjang karakter.",
+    "targetCell": "B2",
+    "tableHeaders": [
+      "A (Nama Lengkap)",
+      "B (Output Target)"
+    ],
+    "tableRows": [
+      [
+        "Siti Rahmawati",
+        "Siti"
+      ],
+      [
+        "Bambang Pamungkas",
+        "Bambang"
+      ],
+      [
+        "Nadia Putri",
+        "Nadia"
+      ]
+    ],
+    "expectedValue": "Siti",
+    "optimalFormulas": [
+      "=LEFT(A2,FIND(\" \",A2)-1)",
+      "=TEXTBEFORE(A2,\" \")"
+    ],
+    "acceptedKeywords": [
+      "LEFT",
+      "FIND",
+      "SEARCH",
+      "TEXTBEFORE"
+    ],
+    "hint": "Gunakan =TEXTBEFORE(A2,\" \") atau =LEFT(A2,FIND(\" \",A2)-1)"
+  },
+  {
+    "code": "SBEH004",
+    "title": "Dynamic Filter Produk Stok Menipis",
+    "level": "Hard",
+    "topic": "FILTER + SORT",
+    "instruction": "Tampilkan daftar produk (A2:C5) yang memiliki Stok (C2:C5) < 10 dan urutkan berdasarkan stok terkecil.",
+    "targetCell": "E2",
+    "tableHeaders": [
+      "A (SKU)",
+      "B (Barang)",
+      "C (Stok)"
+    ],
+    "tableRows": [
+      [
+        "SKU-01",
+        "Kertas A4",
+        "25"
+      ],
+      [
+        "SKU-02",
+        "Tinta Hitam",
+        "4"
+      ],
+      [
+        "SKU-03",
+        "Stapler",
+        "8"
+      ],
+      [
+        "SKU-04",
+        "Binder Clip",
+        "15"
+      ]
+    ],
+    "expectedValue": "SKU-02 (4), SKU-03 (8)",
+    "optimalFormulas": [
+      "=SORT(FILTER(A2:C5,C2:C5<10),3,1)"
+    ],
+    "acceptedKeywords": [
+      "FILTER",
+      "SORT"
+    ],
+    "hint": "Gunakan =SORT(FILTER(A2:C5,C2:C5<10),3,1)"
+  },
+  {
+    "code": "SBEC001",
+    "title": "Running Balance dengan SCAN LAMBDA",
+    "level": "Championship",
+    "topic": "SCAN + LAMBDA",
+    "instruction": "Buat rumus saldo berjalan (running balance) dinamis dalam satu array untuk kolom mutasi B2:B6 dengan saldo awal 0.",
+    "targetCell": "C2",
+    "tableHeaders": [
+      "A (Tanggal)",
+      "B (Mutasi)"
+    ],
+    "tableRows": [
+      [
+        "01/07",
+        "1000000"
+      ],
+      [
+        "02/07",
+        "-250000"
+      ],
+      [
+        "03/07",
+        "500000"
+      ],
+      [
+        "04/07",
+        "-150000"
+      ],
+      [
+        "05/07",
+        "300000"
+      ]
+    ],
+    "expectedValue": "1.400.000 (saldo akhir)",
+    "optimalFormulas": [
+      "=SCAN(0,B2:B6,LAMBDA(a,b,a+b))"
+    ],
+    "acceptedKeywords": [
+      "SCAN",
+      "LAMBDA"
+    ],
+    "hint": "Gunakan =SCAN(0,B2:B6,LAMBDA(a,b,a+b))"
+  }
+]

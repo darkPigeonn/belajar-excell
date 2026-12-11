@@ -1,0 +1,33 @@
+[
+  {
+    "id": "SUB-203",
+    "challengeId": "xlookup-case-sensitive",
+    "challengeCode": "BEC-005",
+    "challengeTitle": "XLOOKUP Case Sensitive",
+    "solverName": "Salsabila Putri",
+    "formula": "=INDEX(B2:B20, MATCH(TRUE, EXACT(E2, A2:A20), 0))",
+    "status": "Pending",
+    "submittedAt": "11 Des 2026, 08:40"
+  },
+  {
+    "id": "SUB-202",
+    "challengeId": "kalender-dinamis-satu-rumus",
+    "challengeCode": "BEC-003",
+    "challengeTitle": "Kalender Bulanan Dinamis 1 Formula",
+    "solverName": "Rizky Pratama Putra",
+    "formula": "=LET(t,DATE(B1,A1,1), SEQUENCE(6,7,t-WEEKDAY(t,2)+1))",
+    "status": "Pending",
+    "submittedAt": "10 Des 2026, 21:15"
+  },
+  {
+    "id": "SUB-201",
+    "challengeId": "rekap-jam-lembur-shift",
+    "challengeCode": "BEC-001",
+    "challengeTitle": "Hitung Jam Lembur Lintas Tengah Malam",
+    "solverName": "Nabila Azzahra",
+    "formula": "=MOD(C2-B2, 1)*24",
+    "status": "Disetujui",
+    "awardedPoints": 50,
+    "submittedAt": "09 Des 2026, 17:05"
+  }
+]

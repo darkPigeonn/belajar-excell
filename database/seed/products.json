@@ -1,0 +1,56 @@
+[
+  {
+    "id": "prod-sbee002",
+    "code": "SBEE002",
+    "category": "Jawaban XL-Test",
+    "title": "Kunci Jawaban & Pembahasan XL-Test SBEE002",
+    "description": "File Excel lengkap berisi rumus alternatif optimal (VLOOKUP, INDEX-MATCH, XLOOKUP) dan catatan efisiensi formula.",
+    "price": "Gratis",
+    "isFree": true,
+    "highlight": "Populer"
+  },
+  {
+    "id": "prod-sbee012",
+    "code": "SBEE012",
+    "category": "Jawaban XL-Test",
+    "title": "Kunci Jawaban & Pembahasan XL-Test SBEE012",
+    "description": "Pembahasan langkah demi langkah soal rekap multi-kriteria SUMIFS dan validasi otomatis skor 100.",
+    "price": "Rp10.000",
+    "isFree": false
+  },
+  {
+    "id": "prod-sbem015",
+    "code": "SBEM015",
+    "category": "Jawaban XL-Test",
+    "title": "Kunci Jawaban & Pembahasan XL-Test SBEM015",
+    "description": "Bedah rumus pengolahan teks dinamis (LEFT, MID, FIND, TEXTBEFORE/TEXTAFTER) untuk data kotor.",
+    "price": "Rp15.000",
+    "isFree": false
+  },
+  {
+    "id": "prod-ebook-dasar",
+    "category": "Ebook",
+    "title": "Ebook Panduan Lengkap Excel Untuk Kerja (200+ Halaman)",
+    "description": "Ringkasan terstruktur 50+ rumus paling sering dipakai di HR, Finance, dan Admin beserta file latihan.",
+    "price": "Rp20.000",
+    "isFree": false,
+    "highlight": "Best Seller"
+  },
+  {
+    "id": "prod-pdf-cheat",
+    "category": "Akses PDF",
+    "title": "Cheat Sheet Shortcut & Rumus Excel Modern (PDF HD)",
+    "description": "Ringkasan visual siap cetak berisi 80 shortcut keyboard wajib dan sintaks Dynamic Array Excel 365.",
+    "price": "Gratis",
+    "isFree": true
+  },
+  {
+    "id": "prod-kursus-champ",
+    "category": "Kursus",
+    "title": "Kelas Intensif Formula & Dynamic Array Excel 365",
+    "description": "Video pembelajaran terstruktur dari nol hingga LAMBDA, LET, dan dashboard interaktif bersama Juara Excel.",
+    "price": "Rp20.000",
+    "isFree": false,
+    "highlight": "Baru"
+  }
+]

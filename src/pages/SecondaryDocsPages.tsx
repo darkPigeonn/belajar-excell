@@ -15,14 +15,15 @@ import {
   X,
   Search,
 } from 'lucide-react';
-import { FAQS_LIST, SCREENCASTS, type ScreencastItem } from '../data/practice';
+import type { ScreencastItem } from '../data/practice';
 import { useCms } from '../store/cmsStore';
 
 export function FaqsPage() {
-  const [openId, setOpenId] = useState<string | null>(FAQS_LIST[0].id);
+  const { state } = useCms();
+  const [openId, setOpenId] = useState<string | null>(state.faqs[0]?.id ?? null);
   const [query, setQuery] = useState('');
 
-  const items = FAQS_LIST.filter(
+  const items = state.faqs.filter(
     (f) =>
       f.question.toLowerCase().includes(query.toLowerCase()) ||
       f.answer.toLowerCase().includes(query.toLowerCase()) ||
@@ -37,7 +38,7 @@ export function FaqsPage() {
         </span>
         <h1 className="mt-3 text-3xl font-black text-[#173e32]">Frequently Asked Questions</h1>
         <p className="mt-1.5 text-sm text-[#4a6268]">
-          Temukan jawaban cepat seputar materi BelajarExcel.id, pengecekan otomatis XL-Test, dan BE-Challenge.
+          Temukan jawaban cepat seputar materi PerdalamExcel, pengecekan otomatis XL-Test, dan BE-Challenge.
         </p>
         <div className="relative mt-5 max-w-lg">
           <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -87,6 +88,7 @@ export function FaqsPage() {
 }
 
 export function ScreencastsPage() {
+  const { state } = useCms();
   const [activeVideo, setActiveVideo] = useState<ScreencastItem | null>(null);
 
   return (
@@ -102,7 +104,7 @@ export function ScreencastsPage() {
       </div>
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        {SCREENCASTS.map((vid) => (
+        {state.screencasts.map((vid) => (
           <article
             key={vid.id}
             className="flex flex-col overflow-hidden rounded-2xl border border-[#e8e8e8] bg-white transition hover:border-[#03936c]/45 hover:shadow-md"
@@ -215,7 +217,7 @@ export function SupportPage() {
         </span>
         <h1 className="mt-3 text-3xl font-black text-[#173e32]">Butuh Bantuan Belajar Excel?</h1>
         <p className="mt-1.5 text-sm text-[#4e5d6c]">
-          Kirim pertanyaan rumus, laporan kendala XL-Test, atau saran materi baru langsung kepada tim BelajarExcel.id.
+          Kirim pertanyaan rumus, laporan kendala XL-Test, atau saran materi baru langsung kepada tim PerdalamExcel.
         </p>
       </div>
 
@@ -224,7 +226,7 @@ export function SupportPage() {
           <CheckCircle2 className="mx-auto h-10 w-10 text-[#16804a]" />
           <h2 className="mt-3 text-xl font-extrabold text-[#173e32]">Tiket Bantuan Terkirim!</h2>
           <p className="mt-1 text-sm text-[#4a6658]">
-            Terima kasih telah menghubungi BelajarExcel.id. Pesan kamu juga langsung tercatat di Inbox Admin.
+            Terima kasih telah menghubungi PerdalamExcel. Pesan kamu juga langsung tercatat di Inbox Admin.
           </p>
           <button
             type="button"
@@ -311,13 +313,13 @@ export function AboutPage() {
     <div className="mx-auto max-w-4xl space-y-8">
       <div className="rounded-2xl border border-[#d5eadd] bg-gradient-to-br from-[#f3faf5] to-white p-6 sm:p-9">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e4f8f2] px-3.5 py-1 text-xs font-bold text-[#03936c]">
-          <Trophy className="h-3.5 w-3.5" /> Tentang BelajarExcel.id
+          <Trophy className="h-3.5 w-3.5" /> Tentang PerdalamExcel
         </span>
         <h1 className="mt-3 text-3xl font-black text-[#173e32] sm:text-4xl">
           Belajar Excel Gratis Bersama Juara Excel Indonesia
         </h1>
         <p className="mt-3 text-[15px] leading-relaxed text-[#4b6156]">
-          BelajarExcel.id adalah portal pembelajaran Microsoft Excel dan Google Sheets berbahasa
+          PerdalamExcel adalah portal pembelajaran Microsoft Excel dan Google Sheets berbahasa
           Indonesia yang dirintis oleh <strong>Andi Setiadi</strong> (Juara Indonesia Excel
           Championship 2026). Misi kami adalah membantu pelajar, pencari kerja, dan profesional
           menguasai Excel dari nol hingga tingkat mahir secara terstruktur dan gratis.
@@ -370,7 +372,7 @@ export function ContactPage() {
         <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1 text-xs font-bold text-[#03936c]">
           <Mail className="h-3.5 w-3.5" /> Hubungi Kami
         </span>
-        <h1 className="mt-3 text-3xl font-black text-[#173e32]">Contact BelajarExcel.id</h1>
+        <h1 className="mt-3 text-3xl font-black text-[#173e32]">Contact PerdalamExcel</h1>
         <p className="mt-1.5 text-sm text-[#55695f]">
           Untuk kerja sama pelatihan corporate, undangan workshop, atau pertanyaan umum, silakan kirim pesan di bawah ini.
         </p>

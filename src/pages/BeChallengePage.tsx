@@ -14,10 +14,13 @@ import type { BeChallenge } from '../data/practice';
 import { useCms } from '../store/cmsStore';
 
 export function BeChallengePage() {
-  const { state } = useCms();
+  const { state, addChallengeSubmission } = useCms();
   const [search, setSearch] = useState('');
   const [level, setLevel] = useState<string>('Semua level');
   const [selected, setSelected] = useState<BeChallenge | null>(null);
+  const [solverName, setSolverName] = useState<string>(
+    () => localStorage.getItem('be_member_name') ?? ''
+  );
   const [userFormula, setUserFormula] = useState('');
   const [submittedNotice, setSubmittedNotice] = useState(false);
 
@@ -36,21 +39,28 @@ export function BeChallengePage() {
 
   const handleSubmitSolution = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!userFormula.trim()) return;
+    if (!userFormula.trim() || !selected) return;
+    addChallengeSubmission({
+      challengeId: selected.id,
+      challengeCode: selected.code,
+      challengeTitle: selected.title,
+      solverName: solverName.trim() || 'Solver Komunitas',
+      formula: userFormula.trim(),
+    });
     setSubmittedNotice(true);
     setUserFormula('');
   };
 
   return (
     <div className="min-h-screen bg-[#f7faf8] text-[#173e32]">
-      <SaasHeader badgeText="BE" brandTitle="BE-Challenge" />
+      <SaasHeader badgeText="PE" brandTitle="BE-Challenge" />
 
       {/* HERO */}
       <section className="border-b border-[#dce6df] bg-white">
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:py-16">
           <div className="space-y-4 lg:col-span-7">
             <span className="inline-block rounded-full bg-[#faf2e2] px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#a87927]">
-              BELAJAREXCEL.ID CHALLENGE
+              PERDALAMEXCEL CHALLENGE
             </span>
             <h1 className="text-[32px] font-black leading-[1.15] tracking-tight text-[#123326] sm:text-[42px]">
               Satu challenge. Banyak cara menyelesaikan.
@@ -77,7 +87,7 @@ export function BeChallengePage() {
                 </p>
               </div>
               <div className="flex items-center justify-between text-xs font-semibold text-[#55695f]">
-                <span>5 challenge aktif</span>
+                <span>{state.challenges.length} challenge aktif</span>
                 <span className="text-[#a87927]">Top Solver Leaderboard →</span>
               </div>
             </div>
@@ -313,6 +323,14 @@ export function BeChallengePage() {
                   </label>
                   <input
                     type="text"
+                    value={solverName}
+                    onChange={(e) => setSolverName(e.target.value)}
+                    placeholder="Nama kamu (untuk Leaderboard)"
+                    className="w-full rounded-xl border border-[#cfe2d6] px-4 py-2 text-sm focus:border-[#217346] focus:outline-none"
+                  />
+                  <input
+                    type="text"
+                    required
                     value={userFormula}
                     onChange={(e) => setUserFormula(e.target.value)}
                     placeholder="=XLOOKUP(...)"

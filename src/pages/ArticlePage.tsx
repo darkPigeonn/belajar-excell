@@ -13,11 +13,16 @@ import {
   ArrowLeft,
   ArrowRight,
   List,
+  Lock,
+  Crown,
+  ShoppingBag,
 } from 'lucide-react';
 import { useCms } from '../store/cmsStore';
+import { formatRupiah, getAccessBadgeMeta } from '../data/monetization';
+import { CurriculumCheckoutModal } from '../components/CurriculumCheckoutModal';
 
 export function ArticlePage() {
-  const { state, getArticle } = useCms();
+  const { state, getArticle, hasArticleAccess } = useCms();
   const { articleSlug } = useParams<{ articleSlug: string }>();
   const article = getArticle(articleSlug ?? 'fungsi-vlookup');
   const ctx = (() => {
@@ -30,6 +35,13 @@ export function ArticlePage() {
 
   const [tocOpen, setTocOpen] = useState(true);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [checkoutOpen, setCheckoutOpen] = useState(false);
+  const [checkoutMode, setCheckoutMode] = useState<'one_time' | 'subscription'>('one_time');
+
+  const isLocked = ctx ? !hasArticleAccess(ctx.category, ctx.index) : false;
+  const accessBadge = ctx
+    ? getAccessBadgeMeta(ctx.category.accessModel, ctx.category.price)
+    : null;
 
   const copyText = (id: string, text: string) => {
     navigator.clipboard?.writeText(text).catch(() => {});
@@ -126,13 +138,105 @@ export function ArticlePage() {
       {/* Intro Section */}
       <section id="pengertian" className="space-y-4">
         <h2 className="text-[21px] font-extrabold text-[#173e32]">Penjelasan &amp; Fungsi Utama</h2>
-        {article.intro.map((para, i) => (
+        {(isLocked ? article.intro.slice(0, 1) : article.intro).map((para, i) => (
           <p key={i} className="text-[15px] leading-[1.75] text-[#3b4656]">
             {para}
           </p>
         ))}
       </section>
 
+      {isLocked && ctx ? (
+        <section className="overflow-hidden rounded-2xl border-2 border-[#0F1F18] bg-white shadow-md">
+          <div className="bg-[#0F1F18] px-6 py-4 text-white">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="be-mono inline-flex items-center gap-1.5 rounded bg-[#F59E0B] px-2.5 py-0.5 text-[10.5px] font-extrabold text-[#0F172A]">
+                <Lock className="h-3 w-3" /> MATERI PREMIUM TERKUNCI
+              </span>
+              {accessBadge && (
+                <span className="be-mono text-xs font-bold text-emerald-300">
+                  {accessBadge.label}
+                </span>
+              )}
+            </div>
+            <h2 className="mt-2.5 text-xl font-extrabold">
+              Buka sintaks lengkap, tabel studi kasus &amp; contoh formula {article.title}
+            </h2>
+          </div>
+
+          <div className="space-y-5 p-6">
+            <p className="text-sm leading-relaxed text-slate-600">
+              Artikel ini termasuk dalam kurikulum premium{' '}
+              <strong className="text-[#0F172A]">{ctx.category.title}</strong> ({ctx.category.topicCount}{' '}
+              materi). Pilih cara akses yang paling sesuai untuk langsung membuka halaman ini:
+            </p>
+
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {(ctx.category.accessModel === 'one_time' || ctx.category.accessModel === 'both') && (
+                <div className="flex flex-col justify-between rounded-xl border-2 border-[#2563EB] bg-[#EFF6FF]/60 p-4">
+                  <div>
+                    <span className="be-mono text-[10px] font-bold uppercase text-[#1D4ED8]">
+                      BELI SEKALI · SELAMANYA
+                    </span>
+                    <div className="be-mono mt-1 text-2xl font-extrabold text-[#0F172A]">
+                      {formatRupiah(ctx.category.price ?? 49000)}
+                    </div>
+                    <p className="mt-1 text-xs text-slate-600">
+                      Buka seluruh {ctx.category.topicCount} materi di {ctx.category.title} tanpa
+                      biaya bulanan.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCheckoutMode('one_time');
+                      setCheckoutOpen(true);
+                    }}
+                    className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#2563EB] py-2.5 text-xs font-bold text-white transition hover:bg-blue-700"
+                  >
+                    <ShoppingBag className="h-3.5 w-3.5" /> Beli Kurikulum Ini
+                  </button>
+                </div>
+              )}
+
+              {(ctx.category.accessModel === 'subscription' ||
+                ctx.category.accessModel === 'both') && (
+                <div className="flex flex-col justify-between rounded-xl border-2 border-[#16A34A] bg-[#ECFDF5]/60 p-4">
+                  <div>
+                    <span className="be-mono text-[10px] font-bold uppercase text-[#15803D]">
+                      LANGGANAN PRO · SEMUA MODUL
+                    </span>
+                    <div className="be-mono mt-1 text-2xl font-extrabold text-[#0F172A]">
+                      Mulai Rp49.000
+                      <span className="text-xs font-semibold text-slate-500">/bln</span>
+                    </div>
+                    <p className="mt-1 text-xs text-slate-600">
+                      Buka semua kurikulum berbayar, studi kasus, PowerPivot &amp; LAMBDA sekaligus.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCheckoutMode('subscription');
+                      setCheckoutOpen(true);
+                    }}
+                    className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#16A34A] py-2.5 text-xs font-bold text-white transition hover:bg-[#15803D]"
+                  >
+                    <Crown className="h-3.5 w-3.5" /> Berlangganan Pro
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+
+          <CurriculumCheckoutModal
+            open={checkoutOpen}
+            onClose={() => setCheckoutOpen(false)}
+            category={ctx.category}
+            initialMode={checkoutMode}
+          />
+        </section>
+      ) : (
+        <>
       {/* Syntax & Parameters */}
       <section id="sintaks" className="space-y-4">
         <h2 className="text-[21px] font-extrabold text-[#173e32]">Sintaks Rumus</h2>
@@ -300,6 +404,8 @@ export function ArticlePage() {
           </div>
         </div>
       </section>
+        </>
+      )}
 
       {/* Prev / Next Navigation */}
       <nav className="grid grid-cols-1 gap-3 border-t border-slate-100 pt-6 sm:grid-cols-2">

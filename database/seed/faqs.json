@@ -1,0 +1,38 @@
+[
+  {
+    "id": "faq-1",
+    "category": "Umum",
+    "question": "Apakah seluruh materi panduan di PerdalamExcel benar-benar gratis?",
+    "answer": "Ya! Seluruh panduan belajar Excel dari dasar hingga lanjutan, soal latihan dasar, serta sebagian besar tantangan komunitas dapat diakses secara gratis tanpa biaya langganan."
+  },
+  {
+    "id": "faq-2",
+    "category": "XL-Test",
+    "question": "Bagaimana cara kerja pengecekan otomatis di XL-Test?",
+    "answer": "Setelah kamu mengunduh file soal atau menuliskan rumus pada simulator, sistem mengevaluasi nilai akhir, struktur sintaks rumus, dan tingkat efisiensi (apakah dinamis atau hardcode) dalam hitungan ~3 detik."
+  },
+  {
+    "id": "faq-3",
+    "category": "XL-Test",
+    "question": "Apa arti hasil \"Benar, Inefisien\" pada evaluasi XL-Test?",
+    "answer": "Artinya hasil akhir angka/teks yang kamu peroleh sudah sesuai kunci jawaban, tetapi rumus yang digunakan masih bisa disederhanakan — misalnya terlalu panjang, tidak dinamis, atau masih menggunakan angka hardcode."
+  },
+  {
+    "id": "faq-4",
+    "category": "Belajar Excel",
+    "question": "Mengapa rumus saya error #NAME? atau tidak mau jalan saat memakai koma (,)?",
+    "answer": "Pengaturan Regional Windows/Mac di Indonesia umumnya menggunakan titik koma (;) sebagai pemisah argumen rumus, bukan koma (,). Coba ganti koma menjadi titik koma, misal =SUMIF(A2:A6;\"Jakarta\";C2:C6)."
+  },
+  {
+    "id": "faq-5",
+    "category": "BE-Challenge",
+    "question": "Bagaimana cara ikut BE-Challenge dan masuk Community Leaderboard?",
+    "answer": "Buka menu BE-Challenge, pilih tantangan yang tersedia, unduh atau pelajari soalnya, lalu kirimkan solusi rumus terbaikmu. Solusi yang valid dan efisien akan memperoleh poin menuju Top Score Solver."
+  },
+  {
+    "id": "faq-6",
+    "category": "Member",
+    "question": "Apakah saya perlu menginstal aplikasi tambahan untuk menggunakan fitur latihan?",
+    "answer": "Tidak perlu instalasi apa pun. Seluruh pengecekan XL-Test, Pattern Challenge, dan Mini-Task berjalan langsung di browser, sedangkan untuk praktik penuh kamu cukup memakai Microsoft Excel atau Google Sheets."
+  }
+]

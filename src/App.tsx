@@ -9,6 +9,9 @@ import { PatternChallengePage } from './pages/PatternChallengePage';
 import { MiniTaskPage } from './pages/MiniTaskPage';
 import { MemberProductsPage } from './pages/MemberProductsPage';
 import { MemberPortalPage } from './pages/MemberPortalPage';
+import { MemberLoginPage } from './pages/MemberLoginPage';
+import { MemberAuthGuard } from './components/MemberAuthGuard';
+import { PricingPage } from './pages/PricingPage';
 import { AdminPage } from './pages/AdminPage';
 import { CmsProvider } from './store/cmsStore';
 import {
@@ -34,6 +37,7 @@ export function App() {
             <Route path="/get-support" element={<SupportPage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/contact" element={<ContactPage />} />
+            <Route path="/pricing" element={<PricingPage />} />
           </Route>
 
           {/* Standalone Custom Excel-Green SaaS Platforms */}
@@ -42,7 +46,15 @@ export function App() {
           <Route path="/pattern-challenge" element={<PatternChallengePage />} />
           <Route path="/mini-task" element={<MiniTaskPage />} />
           <Route path="/member/products" element={<MemberProductsPage />} />
-          <Route path="/member" element={<MemberPortalPage />} />
+          <Route path="/member/login" element={<MemberLoginPage />} />
+          <Route
+            path="/member"
+            element={
+              <MemberAuthGuard>
+                <MemberPortalPage />
+              </MemberAuthGuard>
+            }
+          />
 
           {/* Admin CMS & LMS Dashboard */}
           <Route path="/admin" element={<AdminPage />} />

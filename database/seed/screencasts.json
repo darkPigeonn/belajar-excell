@@ -1,0 +1,56 @@
+[
+  {
+    "id": "lookup-data-terakhir",
+    "tag": "Excel Tutorial",
+    "title": "Lookup Data Terakhir di Semua Versi Excel",
+    "duration": "08:42",
+    "views": "18.4K ditonton",
+    "description": "Pelajari trik menarik transaksi paling akhir berdasarkan kode pelanggan menggunakan LOOKUP(2,1/...) maupun XLOOKUP search_mode -1.",
+    "formulaPreview": "=LOOKUP(2, 1/(A2:A100=E2), C2:C100)",
+    "keyTakeaways": [
+      "Menggunakan search_mode = -1 pada XLOOKUP untuk pencarian dari bawah ke atas",
+      "Solusi kompatibel Excel 2010–2019 memakai trik LOOKUP(2, 1/(kriteria), hasil)",
+      "Menghindari error saat terdapat baris kosong di tengah tabel"
+    ]
+  },
+  {
+    "id": "rumus-saldo-otomatis",
+    "tag": "Excel Tutorial",
+    "title": "Rumus Saldo Otomatis Excel Modern dengan SCAN",
+    "duration": "11:15",
+    "views": "14.2K ditonton",
+    "description": "Tinggalkan rumus drag manual yang rawan rusak saat baris disisipkan. Buat kolom saldo kas otomatis dalam 1 formula array.",
+    "formulaPreview": "=SCAN(0, C2:C50-D2:D50, LAMBDA(saldo, mutasi, saldo+mutasi))",
+    "keyTakeaways": [
+      "Memahami cara kerja accumulator pada fungsi SCAN + LAMBDA",
+      "Menangani kolom Debit dan Kredit sekaligus dalam satu formula spill",
+      "Kombinasi dengan TRIMRANGE untuk tabel yang terus bertumbuh"
+    ]
+  },
+  {
+    "id": "vlookup-ke-kiri",
+    "tag": "Excel Tutorial",
+    "title": "Cara VLOOKUP Ke Kiri Tanpa Ubah Struktur Tabel",
+    "duration": "07:20",
+    "views": "29.1K ditonton",
+    "description": "Atasi keterbatasan klasik VLOOKUP menggunakan kombinasi CHOOSE({1,2},...), INDEX-MATCH, hingga transisi mulus ke XLOOKUP.",
+    "formulaPreview": "=VLOOKUP(E2, CHOOSE({1,2}, B2:B20, A2:A20), 2, FALSE)",
+    "keyTakeaways": [
+      "Trik array virtual CHOOSE({1,2}) untuk membalik urutan kolom sementara",
+      "Perbandingan kecepatan INDEX-MATCH vs XLOOKUP pada dataset besar"
+    ]
+  },
+  {
+    "id": "conditional-formatting-duplikat",
+    "tag": "Excel Tutorial",
+    "title": "Menandai Duplikat Banyak Kolom & Angka 16 Digit",
+    "duration": "09:50",
+    "views": "11.8K ditonton",
+    "description": "Mengapa fitur Duplicate Values bawaan salah mendeteksi NIK 16 digit? Simak solusi akurat menggunakan SUMPRODUCT.",
+    "formulaPreview": "=SUMPRODUCT(--($A$2:$A$100=A2))>1",
+    "keyTakeaways": [
+      "Penyebab keterbatasan presisi 15 digit pada COUNTIF untuk NIK / nomor rekening",
+      "Penggunaan SUMPRODUCT untuk pengecekan duplikat multi-kolom secara presisi"
+    ]
+  }
+]

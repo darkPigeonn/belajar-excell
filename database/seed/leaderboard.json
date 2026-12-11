@@ -1,0 +1,72 @@
+[
+  {
+    "rank": 1,
+    "name": "Mohammad Ibnu Sabilillah",
+    "points": 400,
+    "challenges": 5,
+    "badge": "Grandmaster"
+  },
+  {
+    "rank": 2,
+    "name": "Rizky Pratama Putra",
+    "points": 365,
+    "challenges": 5,
+    "badge": "Master"
+  },
+  {
+    "rank": 3,
+    "name": "Nabila Azzahra",
+    "points": 340,
+    "challenges": 4,
+    "badge": "Master"
+  },
+  {
+    "rank": 4,
+    "name": "Fajar Nugroho",
+    "points": 310,
+    "challenges": 4,
+    "badge": "Expert"
+  },
+  {
+    "rank": 5,
+    "name": "Dian Kusuma Wardani",
+    "points": 285,
+    "challenges": 4,
+    "badge": "Expert"
+  },
+  {
+    "rank": 6,
+    "name": "Hendra Wijaya",
+    "points": 250,
+    "challenges": 3,
+    "badge": "Solver"
+  },
+  {
+    "rank": 7,
+    "name": "Salsabila Putri",
+    "points": 230,
+    "challenges": 3,
+    "badge": "Solver"
+  },
+  {
+    "rank": 8,
+    "name": "Bagus Setiawan",
+    "points": 205,
+    "challenges": 3,
+    "badge": "Solver"
+  },
+  {
+    "rank": 9,
+    "name": "Yusuf Maulana",
+    "points": 180,
+    "challenges": 2,
+    "badge": "Solver"
+  },
+  {
+    "rank": 10,
+    "name": "Mega Lestari",
+    "points": 160,
+    "challenges": 2,
+    "badge": "Solver"
+  }
+]

@@ -1,0 +1,291 @@
+[
+  {
+    "id": "checkerboard",
+    "code": "PAT-01",
+    "title": "Pola Papan Catur (Checkerboard)",
+    "difficulty": "Pemula",
+    "description": "Warnai sel secara selang-seling menyerupai papan catur menggunakan fungsi ROW(), COLUMN(), dan MOD().",
+    "gridSize": 6,
+    "targetCells": [
+      "1-1",
+      "1-3",
+      "1-5",
+      "2-2",
+      "2-4",
+      "2-6",
+      "3-1",
+      "3-3",
+      "3-5",
+      "4-2",
+      "4-4",
+      "4-6",
+      "5-1",
+      "5-3",
+      "5-5",
+      "6-2",
+      "6-4",
+      "6-6"
+    ],
+    "exampleFormula": "=MOD(ROW()+COLUMN(),2)=0",
+    "secretKey": "BE-PAT-CHKR-2026",
+    "presets": [
+      {
+        "label": "MOD(ROW()+COLUMN(),2)=0",
+        "formula": "=MOD(ROW()+COLUMN(),2)=0",
+        "cells": [
+          "1-1",
+          "1-3",
+          "1-5",
+          "2-2",
+          "2-4",
+          "2-6",
+          "3-1",
+          "3-3",
+          "3-5",
+          "4-2",
+          "4-4",
+          "4-6",
+          "5-1",
+          "5-3",
+          "5-5",
+          "6-2",
+          "6-4",
+          "6-6"
+        ]
+      },
+      {
+        "label": "MOD(ROW(),2)=0",
+        "formula": "=MOD(ROW(),2)=0",
+        "cells": [
+          "2-1",
+          "2-2",
+          "2-3",
+          "2-4",
+          "2-5",
+          "2-6",
+          "4-1",
+          "4-2",
+          "4-3",
+          "4-4",
+          "4-5",
+          "4-6",
+          "6-1",
+          "6-2",
+          "6-3",
+          "6-4",
+          "6-5",
+          "6-6"
+        ]
+      },
+      {
+        "label": "ROW()=COLUMN()",
+        "formula": "=ROW()=COLUMN()",
+        "cells": [
+          "1-1",
+          "2-2",
+          "3-3",
+          "4-4",
+          "5-5",
+          "6-6"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cross-diagonal",
+    "code": "PAT-02",
+    "title": "Diagonal Silang (X Matrix)",
+    "difficulty": "Menengah",
+    "description": "Bentuk pola huruf X penuh pada grid 6x6 dengan menggabungkan kondisi diagonal utama dan diagonal balik menggunakan fungsi OR().",
+    "gridSize": 6,
+    "targetCells": [
+      "1-1",
+      "1-6",
+      "2-2",
+      "2-5",
+      "3-3",
+      "3-4",
+      "4-3",
+      "4-4",
+      "5-2",
+      "5-5",
+      "6-1",
+      "6-6"
+    ],
+    "exampleFormula": "=OR(ROW()=COLUMN(), ROW()+COLUMN()=7)",
+    "secretKey": "BE-PAT-XMTX-2026",
+    "presets": [
+      {
+        "label": "OR(ROW()=COLUMN(), ROW()+COLUMN()=7)",
+        "formula": "=OR(ROW()=COLUMN(), ROW()+COLUMN()=7)",
+        "cells": [
+          "1-1",
+          "1-6",
+          "2-2",
+          "2-5",
+          "3-3",
+          "3-4",
+          "4-3",
+          "4-4",
+          "5-2",
+          "5-5",
+          "6-1",
+          "6-6"
+        ]
+      },
+      {
+        "label": "ROW()=COLUMN()",
+        "formula": "=ROW()=COLUMN()",
+        "cells": [
+          "1-1",
+          "2-2",
+          "3-3",
+          "4-4",
+          "5-5",
+          "6-6"
+        ]
+      },
+      {
+        "label": "ROW()<=COLUMN()",
+        "formula": "=ROW()<=COLUMN()",
+        "cells": [
+          "1-1",
+          "1-2",
+          "1-3",
+          "1-4",
+          "1-5",
+          "1-6",
+          "2-2",
+          "2-3",
+          "2-4",
+          "2-5",
+          "2-6",
+          "3-3",
+          "3-4",
+          "3-5",
+          "3-6",
+          "4-4",
+          "4-5",
+          "4-6",
+          "5-5",
+          "5-6",
+          "6-6"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "border-frame",
+    "code": "PAT-03",
+    "title": "Bingkai Persegi (Frame Border)",
+    "difficulty": "Lanjutan",
+    "description": "Warnai hanya sisi terluar (baris 1, baris 6, kolom 1, kolom 6) menggunakan Conditional Formatting tanpa mewarnai bagian tengah.",
+    "gridSize": 6,
+    "targetCells": [
+      "1-1",
+      "1-2",
+      "1-3",
+      "1-4",
+      "1-5",
+      "1-6",
+      "2-1",
+      "2-6",
+      "3-1",
+      "3-6",
+      "4-1",
+      "4-6",
+      "5-1",
+      "5-6",
+      "6-1",
+      "6-2",
+      "6-3",
+      "6-4",
+      "6-5",
+      "6-6"
+    ],
+    "exampleFormula": "=OR(ROW()=1, ROW()=6, COLUMN()=1, COLUMN()=6)",
+    "secretKey": "BE-PAT-FRME-2026",
+    "presets": [
+      {
+        "label": "OR(ROW()=1,ROW()=6,COLUMN()=1,COLUMN()=6)",
+        "formula": "=OR(ROW()=1, ROW()=6, COLUMN()=1, COLUMN()=6)",
+        "cells": [
+          "1-1",
+          "1-2",
+          "1-3",
+          "1-4",
+          "1-5",
+          "1-6",
+          "2-1",
+          "2-6",
+          "3-1",
+          "3-6",
+          "4-1",
+          "4-6",
+          "5-1",
+          "5-6",
+          "6-1",
+          "6-2",
+          "6-3",
+          "6-4",
+          "6-5",
+          "6-6"
+        ]
+      },
+      {
+        "label": "AND(ROW()>1,ROW()<6)",
+        "formula": "=AND(ROW()>1,ROW()<6)",
+        "cells": [
+          "2-1",
+          "2-2",
+          "2-3",
+          "2-4",
+          "2-5",
+          "2-6",
+          "3-1",
+          "3-2",
+          "3-3",
+          "3-4",
+          "3-5",
+          "3-6",
+          "4-1",
+          "4-2",
+          "4-3",
+          "4-4",
+          "4-5",
+          "4-6",
+          "5-1",
+          "5-2",
+          "5-3",
+          "5-4",
+          "5-5",
+          "5-6"
+        ]
+      },
+      {
+        "label": "MOD(COLUMN(),2)=1",
+        "formula": "=MOD(COLUMN(),2)=1",
+        "cells": [
+          "1-1",
+          "1-3",
+          "1-5",
+          "2-1",
+          "2-3",
+          "2-5",
+          "3-1",
+          "3-3",
+          "3-5",
+          "4-1",
+          "4-3",
+          "4-5",
+          "5-1",
+          "5-3",
+          "5-5",
+          "6-1",
+          "6-3",
+          "6-5"
+        ]
+      }
+    ]
+  }
+]
